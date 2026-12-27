@@ -1,683 +1,962 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pruvatek – Akıllı Tekne Sistemleri</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        :root {
-            --bg-dark: #0a1628;
-            --bg-mid: #0d2444;
-            --accent: #3b82f6;
-            --accent-light: #60a5fa;
-            --text: #e8f4fd;
-            --text-muted: #5b8db8;
-            --card-bg: rgba(13,31,60,0.6);
-            --border: rgba(59,130,246,0.15);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 50%, var(--bg-dark) 100%);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            min-height: 100vh;
-        }
-
-        /* NAV */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 48px;
-            background: rgba(10,22,40,0.9);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-logo {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        .nav-logo span { color: var(--accent); }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover { color: var(--text); }
-
-        .nav-cta {
-            background: var(--accent);
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 8px;
-            font-weight: 500;
-        }
-
-        .nav-cta:hover { background: var(--accent-light) !important; color: white !important; }
-
-        /* HERO */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 120px 24px 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(59,130,246,0.1);
-            border: 1px solid rgba(59,130,246,0.3);
-            color: var(--accent-light);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            margin-bottom: 24px;
-            letter-spacing: 1px;
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 6vw, 72px);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
-
-        .hero h1 span { color: var(--accent); }
-
-        .hero p {
-            font-size: clamp(16px, 2vw, 20px);
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 48px;
-            line-height: 1.7;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: white;
-            padding: 14px 32px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-light);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text);
-            padding: 14px 32px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 500;
-            text-decoration: none;
-            border: 1px solid var(--border);
-            transition: all 0.2s;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent);
-            color: var(--accent-light);
-        }
-
-        .hero-image {
-            margin-top: 64px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
-        }
-
-        .hero-image img {
-            width: 100%;
-            display: block;
-        }
-
-        /* STATS */
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 48px;
-            padding: 48px 24px;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            flex-wrap: wrap;
-        }
-
-        .stat-item { text-align: center; }
-        .stat-value {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-        .stat-label {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        /* SECTION */
-        section {
-            padding: 96px 24px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-badge {
-            color: var(--accent);
-            font-size: 12px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-size: clamp(28px, 4vw, 48px);
-            font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.2;
-        }
-
-        .section-subtitle {
-            color: var(--text-muted);
-            font-size: 18px;
-            max-width: 600px;
-            line-height: 1.7;
-            margin-bottom: 64px;
-        }
-
-        /* FEATURES */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            transition: border-color 0.2s, transform 0.2s;
-        }
-
-        .feature-card:hover {
-            border-color: rgba(59,130,246,0.4);
-            transform: translateY(-4px);
-        }
-
-        .feature-icon {
-            font-size: 36px;
-            margin-bottom: 16px;
-        }
-
-        .feature-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .feature-desc {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        /* PACKAGES */
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            align-items: start;
-        }
-
-        .package-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            position: relative;
-        }
-
-        .package-card.featured {
-            border-color: var(--accent);
-            background: rgba(59,130,246,0.05);
-        }
-
-        .package-badge {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--accent);
-            color: white;
-            padding: 4px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .package-name {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .package-desc {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-
-        .package-features {
-            list-style: none;
-            margin-bottom: 32px;
-        }
-
-        .package-features li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 0;
-            font-size: 14px;
-            border-bottom: 1px solid rgba(59,130,246,0.08);
-        }
-
-        .package-features li:last-child { border-bottom: none; }
-
-        .check { color: #4ade80; font-size: 16px; }
-        .cross { color: #ef4444; font-size: 16px; }
-
-        .package-cta {
-            display: block;
-            text-align: center;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 15px;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .package-card.featured .package-cta {
-            background: var(--accent);
-            color: white;
-        }
-
-        .package-card:not(.featured) .package-cta {
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .package-card:not(.featured) .package-cta:hover {
-            border-color: var(--accent);
-            color: var(--accent-light);
-        }
-
-        /* HOW IT WORKS */
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 32px;
-        }
-
-        .step {
-            text-align: center;
-            padding: 32px 24px;
-        }
-
-        .step-number {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(59,130,246,0.1);
-            border: 1px solid rgba(59,130,246,0.3);
-            color: var(--accent);
-            font-size: 20px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-        }
-
-        .step-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .step-desc {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        /* CTA SECTION */
-        .cta-section {
-            text-align: center;
-            padding: 96px 24px;
-            background: rgba(59,130,246,0.03);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .cta-section h2 {
-            font-size: clamp(28px, 4vw, 48px);
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .cta-section p {
-            color: var(--text-muted);
-            font-size: 18px;
-            margin-bottom: 40px;
-        }
-
-        /* FOOTER */
-        footer {
-            padding: 48px 24px;
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        .footer-logo {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            margin-bottom: 16px;
-        }
-
-        .footer-logo span { color: var(--accent); }
-
-        .footer-links {
-            display: flex;
-            gap: 24px;
-            justify-content: center;
-            list-style: none;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover { color: var(--text); }
-
-        .footer-copy {
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            nav { padding: 16px 24px; }
-            .nav-links { display: none; }
-            .stats { gap: 32px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruvatek · Tekneler için izleme ve kontrol</title>
+<meta name="description" content="Pruvatek teknenin aküsünü, sintine pompasını ve konumunu gece gündüz izler. Ters giden bir şey olursa önce sen bilirsin. Işıkları telefondan ya da tekne ekranından yönetirsin.">
+<meta name="theme-color" content="#081A33">
+<link rel="canonical" href="https://pruvatek.com/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Pruvatek">
+<meta property="og:title" content="Sen evdesin. Teknen limanda yalnız.">
+<meta property="og:description" content="Pruvatek teknenin aküsünü, sintine pompasını ve konumunu gece gündüz izler. Ters giden bir şey olursa önce sen bilirsin. Işıkları telefondan ya da tekne ekranından yönetirsin.">
+<meta property="og:url" content="https://pruvatek.com/">
+<meta property="og:image" content="https://pruvatek.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#081A33;--deep:#040C1A;--band:#F6F3EC;--bandInk:#0E1F38;--ink:#F3EFE5;--mut:#B4AC9A;--acc:#D6BF88;--acc2:#E3CF9C;--ok:#9FD8C0;--warn:#F0B46B;--line:rgba(201,178,124,.2);--card:#0D1D36;--dalga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 12 C20 2 40 2 60 12 S100 22 120 12' fill='none' stroke='%23C9B27C' stroke-opacity='.06' stroke-width='1.2'/%3E%3C/svg%3E");--dalgaA:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 12 C20 2 40 2 60 12 S100 22 120 12' fill='none' stroke='%230E1F38' stroke-opacity='.035' stroke-width='1.2'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--dalga),linear-gradient(170deg,#040C1A,#081A33 45%,#0B2546) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(4,12,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:24px;height:60px}
+.logo{font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo img{display:block;height:30px;width:auto}
+nav .l{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav .l a{text-decoration:none;color:var(--mut)}nav .l a:hover{color:var(--ink)}
+@media(max-width:760px){nav .l a:not(.c){display:none}}
+.c{background:var(--acc);color:#0A1830!important;padding:9px 16px;border-radius:99px;font-weight:600}
+
+/* hero */
+.hero{position:relative;height:min(92vh,880px);min-height:620px;background:#040C1A;overflow:hidden}
+.viewport{position:absolute;inset:0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hcopy{position:absolute;left:0;top:0;bottom:0;width:min(560px,100%);padding:clamp(28px,6vh,72px) 20px 20px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;gap:18px;pointer-events:none;background:linear-gradient(90deg,rgba(4,12,26,.92) 40%,rgba(4,12,26,0))}
+.hcopy>*{pointer-events:auto}
+.hcopy p{font-size:18px;color:#C9D8D8;max-width:30em}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b{border:0;border-radius:99px;padding:13px 20px;min-height:46px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.b1{background:var(--acc);color:#0A1830}
+.b2{background:rgba(234,242,241,.1);border:1px solid var(--line)}
+.b2[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.now{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:440px}
+.now div{background:rgba(4,12,26,.85);padding:10px 12px}
+.now b{display:block;font-size:18px}
+.now span{font-size:13px;color:var(--mut)}
+.now small{grid-column:1/-1;background:rgba(4,12,26,.85);padding:6px 12px;font-size:13px;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--ok)}
+.hs{position:absolute;left:0;top:0;z-index:3;border:0;background:none;padding:0;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:600;min-height:44px}
+.hs i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(214,191,136,.9);box-shadow:0 0 0 0 rgba(214,191,136,.6);animation:p 2.2s infinite}
+.hs span{background:rgba(4,12,26,.8);padding:3px 8px;border-radius:6px}
+.hs[aria-pressed=true] i{background:#fff}
+@keyframes p{70%{box-shadow:0 0 0 12px rgba(214,191,136,0)}100%{box-shadow:0 0 0 0 rgba(214,191,136,0)}}
+.info{position:absolute;right:20px;bottom:20px;z-index:4;width:min(360px,calc(100% - 40px));background:var(--band);color:var(--bandInk);border-radius:16px;padding:18px 44px 18px 20px;display:none}
+.info.on{display:block}
+.info h3{margin-bottom:6px}
+#ix{position:absolute;right:4px;top:4px;border:0;background:none;width:44px;height:44px;font-size:22px;color:var(--bandInk)}
+.hint{position:absolute;right:20px;top:18px;z-index:3;font-size:13px;color:var(--mut);transition:opacity .4s}
+.tur{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100% - 32px))}
+.tur[hidden]{display:none}
+.tur button{border:0;border-radius:99px;padding:10px 14px;min-height:44px;background:rgba(4,12,26,.85);font-size:14px;font-weight:600}
+.tur button[aria-pressed=true]{background:var(--acc);color:#0A1830}
+@media(min-width:761px){.tur{left:auto;right:20px;transform:none;justify-content:flex-end}.info{bottom:84px}}
+.pn{position:absolute;right:20px;top:46px;z-index:4;width:250px;background:rgba(4,12,26,.86);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pn[hidden]{display:none}
+.pn>b{font-size:13px;color:var(--mut);font-weight:600;margin:0 2px 2px}
+.pn button{display:flex;align-items:center;gap:10px;border:0;border-radius:10px;background:rgba(234,242,241,.08);min-height:44px;padding:0 12px;font-size:14px;font-weight:600;text-align:left}
+.pn button i{width:30px;height:18px;border-radius:99px;background:#3A4A66;position:relative;flex:none;transition:background .2s}
+.pn button i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#F3EFE5;transition:transform .2s}
+.pn button[aria-pressed=true] i{background:var(--acc)}
+.pn button[aria-pressed=true] i::after{transform:translateX(12px)}
+#ks{background:rgba(240,180,107,.16);justify-content:center}
+#ks[aria-pressed=true]{background:var(--ok);color:#0A2A20}
+.ht{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:5;width:min(360px,calc(100% - 32px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ht .toast{pointer-events:auto}
+.toast button{display:block;margin-top:8px;border:0;border-radius:99px;background:var(--bandInk);color:var(--band);padding:0 14px;min-height:40px;font-weight:600;font-size:13px}
+#ik canvas{position:static;display:block;width:100%;height:auto;border-radius:10px;margin-top:10px}
+#ik button{margin-top:10px;border:0;border-radius:99px;background:var(--bandInk);color:var(--band);padding:0 16px;min-height:44px;font-weight:600;font-size:14px}
+#ik[hidden]{display:none}
+@media(max-width:760px){.pn{left:8px;right:8px;top:8px;width:auto;flex-direction:row;flex-wrap:wrap;padding:8px}.pn>b{display:none}.pn button{flex:1 1 40%;min-height:40px;font-size:13px;padding:0 10px}.ht{top:auto;bottom:118px}}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mut);font-size:14px}
+@media(max-width:760px){
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column-reverse}
+ .hcopy{position:relative;width:100%;background:none;padding:28px 20px 8px}
+ .viewport{position:relative;inset:auto;height:62vh;min-height:380px}
+ .now{margin-top:6px}
+ .hint{top:auto;bottom:10px;left:20px}
+ .info{position:fixed;bottom:76px;right:12px;z-index:30}
+}
+
+/* questions band */
+.qs{background:var(--card);border-block:1px solid var(--line);color:var(--acc2)}
+.qs .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px}
+.qs p{font-weight:800;font-size:19px;line-height:1.2}
+@media(max-width:860px){.qs .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* compare */
+section{padding:84px 0}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.lead p{color:var(--mut);font-size:17px}
+@media(max-width:860px){.lead{grid-template-columns:1fr;gap:14px}}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sc button{border:1px solid var(--line);background:rgba(234,242,241,.06);border-radius:12px;padding:10px 14px;min-height:46px;text-align:left}
+.sc button b{display:block;font-size:15px}
+.sc button span{font-size:13px;color:var(--mut)}
+.sc button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.sc button[aria-pressed=true] span{color:#5D6D84}
+.stage{position:relative;height:min(68vh,640px);min-height:420px;border-radius:20px;overflow:hidden;background:var(--deep);touch-action:pan-y;user-select:none}
+.stage canvas{width:100%;height:100%;display:block}
+.tag{position:absolute;top:14px;z-index:2;font-weight:800;font-size:15px;padding:7px 12px;border-radius:99px;background:rgba(4,12,26,.8)}
+.tag.a{left:14px}.tag.v{right:14px;background:var(--ok);color:#0A2A20}
+.clock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;background:rgba(4,12,26,.85);padding:6px 14px;border-radius:99px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.div{position:absolute;top:0;bottom:0;z-index:3;width:44px;margin-left:-22px;cursor:ew-resize;display:flex;justify-content:center;touch-action:none}
+.div:before{content:"";width:2px;background:#fff;opacity:.9}
+.div i{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-style:normal;font-weight:800}
+.toasts{position:absolute;right:14px;top:58px;z-index:2;display:flex;flex-direction:column;gap:8px;width:min(300px,42%)}
+.toast{background:rgba(246,243,236,.97);color:var(--bandInk);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.35);animation:in .35s ease-out;border-left:4px solid var(--acc)}
+.toast b{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5D6D84;margin-bottom:2px}
+.res{position:absolute;bottom:14px;z-index:2;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;max-width:44%}
+.res.a{left:14px;background:var(--warn);color:#0A1830}.res.b{right:14px;background:var(--ok);color:#0A2A20}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.out div{border-top:3px solid var(--warn);padding-top:14px}.out div+div{border-color:var(--ok)}
+.out h3{margin-bottom:8px}.out p{color:var(--mut)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:14px}
+.ctl input{flex:1;accent-color:var(--acc);height:44px}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#0A1830;font-size:18px;flex:none}
+.logs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.log h3{font-size:17px;margin-bottom:8px}
+.log ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.log li{padding:6px 0 6px 14px;position:relative;color:var(--mut);font-size:15px;opacity:.3;transition:opacity .3s}
+.log li.on{opacity:1;color:var(--ink)}
+.log li:before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#2A3550}
+.log li.on:before{background:var(--mut)}
+.log li.bad.on:before{background:var(--acc)}
+.log li.good.on:before{background:var(--ok)}
+.log li.n{opacity:1;font-size:14px}.log li.n:before{display:none}
+.log time{font-variant-numeric:tabular-nums;font-weight:600;margin-right:8px;color:var(--ink)}
+.note{margin-top:18px;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.out{grid-template-columns:1fr}.toasts{width:56%}}
+
+/* light band */
+.lt{background:var(--dalgaA),linear-gradient(170deg,#F6F3EC,#F3F2EE 55%,#EEF1F6);color:var(--bandInk)}
+.lt .lead p{color:#5D6D84}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.feat div{border-top:2px solid var(--bandInk);padding-top:16px}
+.feat svg{width:40px;height:40px;margin-bottom:10px}
+.feat h3{margin-bottom:8px}
+.feat p{color:#5D6D84;font-size:15px}
+@media(max-width:960px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
+
+/* roles */
+.role{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.role b{font-size:22px}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.bar span{padding:6px 10px;border-radius:8px;font-size:14px;background:rgba(234,242,241,.08)}
+.bar span.y{background:rgba(159,216,192,.16);color:#CFEDE0}
+.bar span.n{color:#8E98AB;background:none;border:1px dashed var(--line)}
+@media(max-width:600px){.role{grid-template-columns:1fr;gap:8px}}
+.crit{margin-top:26px;display:flex;gap:14px;align-items:flex-start;background:rgba(240,180,107,.08);border:1px solid rgba(240,180,107,.35);border-radius:14px;padding:16px 18px}
+.crit svg{flex:none;width:28px;height:28px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--bandInk);border-radius:18px;overflow:hidden}
+.steps div{background:var(--band);padding:22px}
+.steps em{font-style:normal;font-weight:800;font-size:44px;color:var(--acc);line-height:1}
+.steps h3{margin:10px 0 6px}
+.steps p{color:#5D6D84;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.cta{background:var(--card);border-top:1px solid var(--line);color:var(--ink)}
+.cta .mail{color:var(--acc2)}
+.cta .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta p{font-size:18px}
+.mail{font-weight:800;font-size:clamp(22px,3vw,32px);overflow-wrap:anywhere}
+@media(max-width:760px){.cta .w{grid-template-columns:1fr}}
+footer{background:var(--deep);color:var(--mut);font-size:14px;padding:28px 0}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);text-decoration:none;padding:6px 0}footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<nav><div class="w">
+ <a class="logo" href="#"><img src="data:image/png;base64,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" alt="" width="22" height="30">Pruvatek</a>
+ <div class="l"><a href="#gece">Aynı gece</a><a href="#neler">Ne yapar</a><a href="#kim">Kim ne yapar</a><a class="c" href="#iletisim">Bilgi al</a></div>
+</div></nav>
 
-<!-- NAV -->
-<nav>
-    <a href="#" class="nav-logo">PRUVA<span>TEK</span></a>
-    <ul class="nav-links">
-        <li><a href="#ozellikler">Özellikler</a></li>
-        <li><a href="#paketler">Paketler</a></li>
-        <li><a href="#nasil-calisir">Nasıl Çalışır</a></li>
-        <li><a href="#iletisim">İletişim</a></li>
-        <li><a href="/giris" class="nav-cta">Giriş Yap</a></li>
-    </ul>
-</nav>
+<header class="hero">
+ <div class="viewport" id="hv"><canvas id="hc" aria-label="Gece marinada bağlı motoryat, üç boyutlu"></canvas><div class="load" id="hl">Tekne hazırlanıyor…</div><div class="hint" id="hh">Sürükle: tekneyi döndür</div><div class="tur" id="tur" hidden></div>
+  <div class="pn" id="pn"><b id="pnb">Telefondan dene</b>
+   <button data-l="salon" aria-pressed="false"><i></i>Salon ışığı</button>
+   <button data-l="kokpit" aria-pressed="false"><i></i>Kokpit ışığı</button>
+   <button data-l="guverte" aria-pressed="false"><i></i>Güverte ışığı</button>
+   <button id="ks" aria-pressed="false">Kara elektriği kesilsin (dene)</button>
+  </div>
+  <div class="ht" id="ht" aria-live="polite"></div></div>
+ <div class="hcopy">
+  <h1>Sen evdesin. Teknen limanda yalnız.</h1>
+  <p>Pruvatek teknenin aküsünü, sintine pompasını ve konumunu gece gündüz izler. Ters giden bir şey olursa önce sen bilirsin.</p>
+  <div class="btns"><a class="b b1" href="#gece">Aynı geceyi iki kez yaşa</a><button class="b b2" id="xr" aria-pressed="false">Teknenin içine gir</button></div>
+  <div class="now" aria-label="Örnek tekne durumu">
+   <div><span id="nA">Akü · şarjda</span><b id="nV">13,4 V</b></div>
+   <div><span>Sintine</span><b>Kuru</b></div>
+   <div><span>Konum</span><b id="nK">Yerinde</b></div>
+   <small><span class="dot"></span>Deniz Yıldızı · Göcek · örnek görünüm</small>
+  </div>
+ </div>
+ <div class="info" id="info" role="dialog" aria-live="polite"><button id="ix" aria-label="Kapat">×</button><h3 id="it"></h3><p id="ip"></p><div id="ik" hidden><canvas id="hk" width="640" height="320" aria-label="Marinada teknenin konumu ve izin verilen çember"></canvas><button id="kd">Tekne yerinden oynasın (dene)</button></div></div>
+</header>
 
-<!-- HERO -->
-<div class="hero">
-    <div>
-        <div class="hero-badge">⚓ Türkiye'nin İlk Akıllı Tekne Sistemi</div>
-        <h1>Teknenizi <span>Akıllı</span> Hale Getirin</h1>
-        <p>Tüm tekne sistemlerinizi tek ekrandan yönetin. Işıklar, pompalar, güvenlik sensörleri ve daha fazlası — her zaman, her yerden kontrol altında.</p>
-        <div class="hero-buttons">
-            <a href="#paketler" class="btn-primary">Paketleri İncele</a>
-            <a href="#nasil-calisir" class="btn-secondary">Nasıl Çalışır?</a>
-        </div>
-        <div class="hero-image">
-            <img src="https://raw.githubusercontent.com/pruvatek/assets/main/www/tekne.jpg" alt="Pruvatek Akıllı Tekne Sistemi" />
-        </div>
-    </div>
-</div>
+<div class="qs"><div class="w">
+ <p>Kara elektriği gece kesildi mi?</p><p>Sintine pompası kaç kez çalıştı?</p><p>Gece demir taradı mı?</p><p>Işıklar açık mı kaldı?</p>
+</div></div>
 
-<!-- STATS -->
-<div class="stats">
-    <div class="stat-item">
-        <div class="stat-value">16</div>
-        <div class="stat-label">Röle Kanalı</div>
-    </div>
-    <div class="stat-item">
-        <div class="stat-value">7/24</div>
-        <div class="stat-label">Offline Çalışma</div>
-    </div>
-    <div class="stat-item">
-        <div class="stat-value">4K</div>
-        <div class="stat-label">Kamera Desteği</div>
-    </div>
-    <div class="stat-item">
-        <div class="stat-value">1 Gün</div>
-        <div class="stat-label">Kurulum Süresi</div>
-    </div>
-</div>
+<section id="gece"><div class="w">
+ <div class="lead"><h2>Aynı gece, aynı tekne. Tek fark Pruvatek.</h2><p>Bir olay seç ve ertesi sabahı iki teknede gör. Soldakinde kimse haber almadı; sağdakinin sahibi ilk dakikada haberdar oldu. Ortadaki çizgiyi sürükleyerek karşılaştır.</p></div>
+ <div class="sc" id="sc"></div>
+ <div class="stage" id="st">
+  <canvas id="cc" aria-label="Aynı teknenin iki ayrı gecesi yan yana"></canvas>
+  <div class="load" id="cl">Hazırlanıyor…</div>
+  <span class="tag a">Pruvatek yok</span><span class="tag v">Pruvatek var</span>
+  <div class="toasts" id="to" aria-live="polite"></div>
+  <div class="res a" id="ra"></div><div class="res b" id="rb"></div>
+  <div class="div" id="dv" role="slider" tabindex="0" aria-label="Karşılaştırma çizgisi" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50"><i>‹›</i></div>
+ </div>
+ <div class="out"><div><h3 id="oa"></h3><p id="pa"></p></div><div><h3 id="ob"></h3><p id="pb"></p></div></div>
+ <p class="note">Örnek senaryolar. Telefona bildirim gitmesi için teknede internet (modem) olmalı. İnternet yoksa uyarı tekne ekranında görünür ve kutu yine kendi önlemini alır.</p>
+</div></section>
 
-<!-- FEATURES -->
-<section id="ozellikler">
-    <div class="section-badge">⚡ ÖZELLİKLER</div>
-    <h2 class="section-title">Her Şey Kontrol Altında</h2>
-    <p class="section-subtitle">Pruvatek, teknenizin tüm elektrik sistemlerini tek bir akıllı platformda birleştirir.</p>
-    <div class="features-grid">
-        <div class="feature-card">
-            <div class="feature-icon">💡</div>
-            <div class="feature-title">Tam Kontrol</div>
-            <div class="feature-desc">Teknenizin tüm elektrik sistemlerini dokunmatik ekran veya telefonunuzdan kolayca yönetin.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🛡️</div>
-            <div class="feature-title">7/24 Güvenlik</div>
-            <div class="feature-desc">Tekneniz siz yokken de korunma altında. Herhangi bir tehlikede anında haberdar olun.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">📷</div>
-            <div class="feature-title">Canlı İzleme</div>
-            <div class="feature-desc">Teknenizi her an, her yerden izleyin. Marinada veya seyirde fark etmez.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">📍</div>
-            <div class="feature-title">Konum Takibi</div>
-            <div class="feature-desc">Teknenizin nerede olduğunu, ne kadar hızlı gittiğini ve rotasını anlık olarak görün.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">📱</div>
-            <div class="feature-title">Her Yerden Erişim</div>
-            <div class="feature-desc">Telefon, tablet veya bilgisayarınızdan teknenizi uzaktan yönetin. İstediğiniz her yerden.</div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <div class="feature-title">İnternetsiz Çalışır</div>
-            <div class="feature-desc">İnternet bağlantısı olmasa da sistem çalışmaya devam eder. Açık denizde de tam performans.</div>
-        </div>
-    </div>
-</section>
+<section class="lt" id="neler"><div class="w">
+ <div class="lead"><h2>Teknenin başında biri varmış gibi.</h2><p>Kutu teknenin elektrik panosunun yanına takılır. Gerisini o yapar: ölçer, karşılaştırır, gerektiğinde haber verir ya da kendisi önlem alır.</p></div>
+ <div class="feat">
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><path d="M20 5c-6 8-10 13-10 18a10 10 0 0 0 20 0c0-5-4-10-10-18z"/><path d="M15 25a5 5 0 0 0 5 5"/></svg><h3>Su alırsa söyler</h3><p>Sintine pompası her zamankinden sık ya da uzun çalışırsa haber verir. Su almaya başlayan tekne çoğu zaman önce böyle belli eder.</p></div>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><rect x="6" y="12" width="26" height="18" rx="3"/><path d="M32 18h3v6h-3M11 21h6M14 18v6M22 21h5"/></svg><h3>Aküyü korur</h3><p>Akü düşünce uyarır. 11,8 V'un altında bir dakika kalırsa kutu kendi yaktığı ışıkları söndürür; kritik devrelere dokunmaz.</p></div>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><circle cx="20" cy="17" r="5"/><path d="M20 35s11-10 11-18a11 11 0 0 0-22 0c0 8 11 18 11 18z"/></svg><h3>Yerinden oynarsa bilir</h3><p>Limanda tekne yerinden oynarsa ya da koyda demir tararsa telefonuna yazar.</p></div>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M14 13h12M14 19h12M14 25h7"/></svg><h3>İnternetsiz de çalışır</h3><p>Teknedeki dokunmatik ekran her şeyi gösterir ve yönetir. İnternet giderse tekne yine kendi kendine çalışır.</p></div>
+ </div>
+</div></section>
 
-<!-- PACKAGES -->
-<section id="paketler" style="background: rgba(59,130,246,0.02); border-radius: 24px; max-width: 1200px; margin: 0 auto; padding: 96px 48px;">
-    <div class="section-badge">📦 PAKETLER</div>
-    <h2 class="section-title">Teknenize Uygun Paketi Seçin</h2>
-    <p class="section-subtitle">Her tekne farklıdır. İhtiyacınıza göre üç farklı paket sunuyoruz.</p>
-    <div class="packages-grid">
+<section id="kim"><div class="w">
+ <div class="lead"><h2>Anahtarı kime ne kadar vereceğine sen karar verirsin.</h2><p>Kaptanına ve misafirine uygulamadan davet gönderirsin. Misafirin süresi dolunca erişimi kendiliğinden biter; istersen anında kaldırırsın.</p></div>
+ <div id="roles"></div>
+ <div class="crit"><svg viewBox="0 0 28 28" fill="none" stroke="#F0B46B" stroke-width="2.4"><path d="M14 3 3 24h22z"/><path d="M14 11v6M14 20v1"/></svg><p>Sintine pompası, ırgat ve seyir fenerleri gibi kritik devrelerde paneldeki anahtar her zaman çalışır; yazılım tek yol olmaz. Bu devrelerin kritik ayarı yalnızca teknedeki ekrandan kaldırılır.</p></div>
+</div></section>
 
-        <!-- STANDART -->
-        <div class="package-card">
-            <div class="package-name">Standart</div>
-            <div class="package-desc">Temel kontrol ve güvenlik sistemi. Küçük ve orta boy tekneler için ideal başlangıç paketi.</div>
-            <ul class="package-features">
-                <li><span class="check">✓</span> Tam Elektrik Kontrolü</li>
-                <li><span class="check">✓</span> Dokunmatik Ekran</li>
-                <li><span class="check">✓</span> Güvenlik Sistemi</li>
-                <li><span class="check">✓</span> İnternetsiz Çalışma</li>
-                <li><span class="cross">✗</span> Kamera Sistemi</li>
-                <li><span class="cross">✗</span> Uzaktan Erişim</li>
-                <li><span class="cross">✗</span> Ses Kontrolü</li>
-            </ul>
-            <a href="#iletisim" class="package-cta">Teklif Al</a>
-        </div>
 
-        <!-- ORTA -->
-        <div class="package-card featured">
-            <div class="package-badge">En Çok Tercih Edilen</div>
-            <div class="package-name">Orta</div>
-            <div class="package-desc">Kamera ve uzaktan erişim ile her zaman, her yerden kontrolde olun.</div>
-            <ul class="package-features">
-                <li><span class="check">✓</span> Tam Elektrik Kontrolü</li>
-                <li><span class="check">✓</span> Dokunmatik Ekran</li>
-                <li><span class="check">✓</span> Güvenlik Sistemi</li>
-                <li><span class="check">✓</span> İnternetsiz Çalışma</li>
-                <li><span class="check">✓</span> Kamera Sistemi</li>
-                <li><span class="check">✓</span> Uzaktan Erişim</li>
-                <li><span class="cross">✗</span> Ses Kontrolü</li>
-            </ul>
-            <a href="#iletisim" class="package-cta">Teklif Al</a>
-        </div>
+<section class="cta" id="iletisim"><div class="w">
+ <div><h2>Tekneni bir kez bize anlat.</h2><p style="margin-top:12px">Hangi tekne, hangi marina, neler bağlı? Sana uygun sistemi birlikte çıkaralım. Uygulama yakında App Store ve Google Play'de.</p></div>
+ <div><a class="mail" href="mailto:destek@pruvatek.com">destek@pruvatek.com</a><p style="margin-top:6px;font-size:15px">Bize bu adrese yaz.</p></div>
+</div></section>
+<footer><div class="w"><span>© Pruvatek · Tekneler için izleme ve kontrol</span><span class="yasal"><a href="https://api.pruvatek.com/kosullar">Kullanım Koşulları</a><a href="https://api.pruvatek.com/aydinlatma">Aydınlatma Metni (KVKK)</a><a href="/hesap-sil">Hesabını sil</a></span></div></footer>
 
-        <!-- PREMİUM -->
-        <div class="package-card">
-            <div class="package-name">Premium</div>
-            <div class="package-desc">Sesle kontrol ve tablet dahil eksiksiz akıllı tekne deneyimi.</div>
-            <ul class="package-features">
-                <li><span class="check">✓</span> Tam Elektrik Kontrolü</li>
-                <li><span class="check">✓</span> Dokunmatik Ekran</li>
-                <li><span class="check">✓</span> Güvenlik Sistemi</li>
-                <li><span class="check">✓</span> İnternetsiz Çalışma</li>
-                <li><span class="check">✓</span> Kamera Sistemi</li>
-                <li><span class="check">✓</span> Uzaktan Erişim</li>
-                <li><span class="check">✓</span> Ses Kontrolü + Tablet</li>
-            </ul>
-            <a href="#iletisim" class="package-cta">Teklif Al</a>
-        </div>
-    </div>
-</section>
+<script src="three.min.js"></script>
+<script>
+(function () {
+const T = window.THREE;
+const $ = id => document.getElementById(id);
 
-<!-- HOW IT WORKS -->
-<section id="nasil-calisir">
-    <div class="section-badge">🔧 KURULUM</div>
-    <h2 class="section-title">Nasıl Çalışır?</h2>
-    <p class="section-subtitle">Pruvatek sistemi profesyonel ekibimiz tarafından tek günde kurulur.</p>
-    <div class="steps">
-        <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-title">Keşif</div>
-            <div class="step-desc">Teknenizin elektrik altyapısı incelenir, size özel kurulum planı hazırlanır.</div>
-        </div>
-        <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-title">Kurulum</div>
-            <div class="step-desc">Transfer switch, röle kartı, sensörler ve ekran tek günde monte edilir.</div>
-        </div>
-        <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-title">Yapılandırma</div>
-            <div class="step-desc">Sistem teknenize özel ayarlanır, tekne adınız ve tercihleriniz kaydedilir.</div>
-        </div>
-        <div class="step">
-            <div class="step-number">4</div>
-            <div class="step-title">Teslim</div>
-            <div class="step-desc">Sistemi nasıl kullanacağınız gösterilir, uzaktan destek hattımız aktive edilir.</div>
-        </div>
-    </div>
-</section>
+/* ---------- sayfa: roller ve senaryolar ---------- */
+const ROLES = [
+ ['Sahip', [['Her şeyi görür', 1], ['Işıkları ve devreleri yönetir', 1], ['Kaptan ve misafir davet eder', 1], ['Kanal ayarlarını değiştirir', 1]]],
+ ['Kaptan', [['Her şeyi görür', 1], ['Işıkları ve devreleri yönetir', 1], ['Sahip izin verirse davet eder', 1], ['Kanal ayarları', 0]]],
+ ['Misafir', [['Verilen sürede, verilen kısımları görür', 1], ['İzin verilen ışıkları yakar', 1], ['Davet edemez', 0], ['Süre dolunca erişimi biter', 1]]]
+];
+$('roles').innerHTML = ROLES.map(([r, xs]) => `<div class="role"><b>${r}</b><div class="bar">${xs.map(([t, y]) => `<span class="${y ? 'y' : 'n'}">${t}</span>`).join('')}</div></div>`).join('');
 
-<!-- CTA -->
-<div class="cta-section" id="iletisim">
-    <h2>Teknenizi Akıllı Hale Getirmeye Hazır mısınız?</h2>
-    <p>Ücretsiz keşif ve fiyat teklifi için bizimle iletişime geçin.</p>
-    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-        <a href="mailto:pruvatek@gmail.com" class="btn-primary">📧 E-posta Gönder</a>
-        <a href="https://wa.me/90XXXXXXXXXX" class="btn-secondary">📱 WhatsApp</a>
-    </div>
-</div>
+// Her senaryo: ertesi sabah iki teknenin durumu, sonuç metinleri ve sağdaki teknenin sahibine gelen bildirim
+const SC = [
+ { ad: 'Su alıyor', alt: 'Kara elektriği kesik, salmastra sızdırıyor',
+   A: { shore: false, bat: 0, water: 1, sink: 1 }, B: { shore: true, bat: 1, water: .06 },
+   ka: 'Makine dairesi su dolu', kb: 'Sintine kuru', saat: '23:18',
+   bildirim: 'Sintine pompası her zamankinden sık çalışıyor. Teknede su olabilir.',
+   oa: 'Sabah tekne kıçtan oturmuş.', pa: 'Gece kara elektriği kesildi, pompa aküyle çalıştı. Akü bitince pompa durdu; sızan su makine dairesini doldurdu. Kimse bilmiyordu.',
+   ob: 'Sabah sintine kuru.', pb: 'Pompa her zamankinden sık çalışmaya başlayınca telefonuna bildirim geldi. Marinayı aradın, görevli kara elektriğini yeniden bağladı. Sızıntı için usta çağrıldı.' },
+ { ad: 'Işıklar açık kaldı', alt: 'Hafta sonu, kara elektriği yok',
+   A: { shore: false, bat: 0, lights: 0 }, B: { shore: false, bat: .5, lights: 0 },
+   ka: 'Akü bitti', kb: 'Akü yarı dolu', saat: 'Cmt 02:10',
+   bildirim: 'Akü düşük. Açık devreler: salon ışığı, kokpit ışığı.',
+   oa: 'Pazartesi motor çalışmıyor.', pa: 'Cuma akşamı salon ışıkları açık kaldı. Hafta sonu akü tamamen bitti ve derin deşarjdan zarar gördü.',
+   ob: 'Pazartesi motor ilk denemede çalışıyor.', pb: 'Akü düşünce telefonuna bildirim geldi, ışıkları uygulamadan söndürdün. Sen görmesen bile akü 11,8 V altında kalınca kutu kendi yaktığı ışıkları söndürür.' },
+ { ad: 'Demir taradı', alt: 'Koyda demirli, gece rüzgâr döndü',
+   A: { koy: true, shore: false, bat: 1, drift: 1 }, B: { koy: true, ring: true, shore: false, bat: 1, drift: 0 },
+   ka: 'Tekne sürüklenip gitti', kb: 'Tekne demirlediği yerde', saat: '03:12',
+   bildirim: 'Konum alarmı: tekne demirlediği yerden uzaklaşıyor.',
+   oa: 'Sabah tekne koyun açığında.', pa: 'Gece rüzgâr döndü, demir tutmadı. Tekne yavaş yavaş sürüklendi, demir zinciri dipte iz bırakarak arkasından geldi. Kimse fark etmedi.',
+   ob: 'Tekne demirlediği yerde.', pb: 'Tekne çizilen çemberin dışına çıkar çıkmaz telefonunda konum alarmı çaldı. Uyandın, motoru çalıştırıp yeniden demirledin.' }
+];
+let cur = SC[0];
+$('sc').innerHTML = SC.map((s, i) => `<button data-i="${i}" aria-pressed="${i === 0}"><b>${s.ad}</b><span>${s.alt}</span></button>`).join('');
+function senaryo(s) {
+ cur = s;
+ document.querySelectorAll('#sc button').forEach(b => b.setAttribute('aria-pressed', SC[b.dataset.i] === s));
+ $('ra').textContent = s.ka; $('rb').textContent = s.kb;
+ $('oa').textContent = s.oa; $('pa').textContent = s.pa; $('ob').textContent = s.ob; $('pb').textContent = s.pb;
+ $('to').innerHTML = `<div class="toast"><b><span>Pruvatek · Deniz Yıldızı</span><span>${s.saat}</span></b>${s.bildirim}</div>`;
+}
+$('sc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) senaryo(SC[b.dataset.i]); });
+senaryo(SC[0]);
 
-<!-- FOOTER -->
-<footer>
-    <div class="footer-logo">PRUVA<span>TEK</span></div>
-    <ul class="footer-links">
-        <li><a href="#ozellikler">Özellikler</a></li>
-        <li><a href="#paketler">Paketler</a></li>
-        <li><a href="#nasil-calisir">Nasıl Çalışır</a></li>
-        <li><a href="#iletisim">İletişim</a></li>
-        <li><a href="/giris">Giriş Yap</a></li>
-    </ul>
-    <div class="footer-copy">© 2026 Pruvatek. Tüm hakları saklıdır.</div>
-</footer>
+// Ayırıcı
+let split = .5;
+const st = $('st'), dv = $('dv');
+const setSplit = x => { split = Math.min(.9, Math.max(.1, x)); dv.style.left = split * 100 + '%'; dv.setAttribute('aria-valuenow', Math.round(split * 100)); };
+setSplit(.5);
+let drag = false;
+dv.addEventListener('pointerdown', e => { drag = true; dv.setPointerCapture(e.pointerId); });
+dv.addEventListener('pointermove', e => { if (drag) { const r = st.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); } });
+dv.addEventListener('pointerup', () => drag = false);
+dv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') setSplit(split - .05); if (e.key === 'ArrowRight') setSplit(split + .05); });
 
+const SPOTS = {
+ kutu: ['Pruvatek kutusu', 'Elektrik panosunun yanına takılır. Devreleri yönetir, aküyü ölçer, alarmları üretir. İnternet olmasa da çalışmaya devam eder.'],
+ aku: ['Akü', 'Ev aküsünün gerilimi sürekli ölçülür. Düşerse uyarı gelir; 11,8 V altında bir dakika kalırsa kutu kendi yaktığı ışıkları söndürür.'],
+ pompa: ['Sintine pompası', 'Pompanın ne sık ve ne uzun çalıştığı izlenir. Her zamankinden sık çalışıyorsa tekne su alıyor olabilir: haber verilir. Paneldeki anahtarı her zaman çalışır.'],
+ gps: ['GPS', 'Teknenin konumu bilinir. Limanda yerinden oynarsa ya da demirde tararsa telefonuna yazar.'],
+ ekran: ['Tekne ekranı', 'Teknedeki dokunmatik ekran. İnternet yokken de her şey buradan yönetilir; kritik ayarlar yalnızca buradan kaldırılır.'],
+ isik: ['Işıklar ve devreler', 'Salon, kokpit, güverte… Sağ üstteki düğmelerle aç kapat, teknede hemen gör. Telefondan da aynısını yaparsın; kaptanına ve misafirine süreli yetki verirsin.'],
+ konum: ['Konum (GPS)', 'Konum, flybridge üstündeki GPS anteninden gelir. Tekne çizilen çemberin dışına çıkarsa telefonuna yazar. Örnek konum: 36°45,1′ K · 28°56,3′ D, Göcek.']
+};
+// teknedeki anlık durum (hero): ışıklar, kara elektriği, konum kayması
+const DS = { salon: 0, kokpit: 0, guverte: 0, kara: 1, kay: 0, kayH: 0, sayfa: 'ana' };
+const ISIK_AD = { salon: 'salon ışığı', kokpit: 'kokpit ışığı', guverte: 'güverte ışığı' };
+const voltaj = () => DS.kara ? '13,4 V' : (12.7 - .1 * (DS.salon + DS.kokpit + DS.guverte)).toFixed(1).replace('.', ',') + ' V';
+const disarida = () => DS.kay > .5;
+function haritaCiz(g, x0, y0, w, h, kay) {
+ g.save(); g.translate(x0, y0); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+ g.fillStyle = '#0f3a4f'; g.fillRect(0, 0, w, h);
+ g.fillStyle = '#1f3b2e'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * .62, 0); g.bezierCurveTo(w * .5, h * .22, w * .22, h * .3, 0, h * .4); g.fill();
+ g.strokeStyle = '#c9b89a'; g.lineWidth = Math.max(2, w / 110);
+ g.beginPath(); g.moveTo(w * .2, h * .36); g.lineTo(w * .2, h); g.stroke();
+ for (let i = 0; i < 4; i++) { const yy = h * (.52 + i * .13); g.beginPath(); g.moveTo(w * .2, yy); g.lineTo(w * .64, yy); g.stroke(); }
+ const bx = w * .42, by = h * .59, r = h * .14, px = bx + kay * r * 1.9, py = by - kay * r * .9, dis = kay > .5;
+ g.setLineDash([7, 6]); g.strokeStyle = dis ? '#F0B46B' : '#9FD8C0'; g.lineWidth = Math.max(2, w / 160); g.beginPath(); g.arc(bx, by, r, 0, 7); g.stroke(); g.setLineDash([]);
+ g.fillStyle = dis ? '#F0B46B' : '#F3EFE5'; g.beginPath(); g.arc(px, py, Math.max(5, h * .04), 0, 7); g.fill();
+ g.fillStyle = '#B4AC9A'; g.font = `${Math.round(h * .08)}px system-ui, -apple-system, sans-serif`; g.fillText('GPS anteni · flybridge', h * .05, h * .94);
+ g.fillStyle = dis ? '#F0B46B' : '#9FD8C0'; g.textAlign = 'right'; g.fillText(dis ? 'Çemberin dışında' : 'Çemberin içinde', w - h * .05, h * .94); g.textAlign = 'left';
+ g.restore();
+}
+
+if (!T) { $('hl').textContent = 'Üç boyutlu görünüm yüklenemedi.'; $('cl').textContent = $('hl').textContent; return; }
+
+/* ---------- tekne geometrisi (13 m flybridge motoryat) ---------- */
+const L = 12.8, X0 = -L / 2;
+const hbF = u => Math.max(.012, u < .55 ? 2.05 * (.9 + .1 * Math.sin(u / .55 * Math.PI / 2)) : 2.05 * Math.pow(Math.cos((u - .55) / .45 * Math.PI / 2), .7));
+const shF = u => 1.2 + .5 * u * u;
+const klF = u => u < .68 ? -.5 - .22 * Math.sin(u / .68 * Math.PI / 2) : -.72 + Math.pow((u - .68) / .32, 1.7) * 1.05;
+const NS = 80, NP = 15;
+function kesit(u) {
+ const b = hbF(u), k = klF(u), s = shF(u), cw = b * .86, dr = (14 + 12 * u) * Math.PI / 180;
+ const cy = Math.min(k + cw * Math.tan(dr), s - .2), p = [];
+ for (let i = 0; i <= 6; i++) { const t = i / 6; p.push([cw * t, k + (cy - k) * (t * .8 + .2 * t * t)]); }
+ const rz = cw + .04 * b;
+ p.push([rz, cy + .02]);
+ for (let i = 1; i <= 8; i++) { const t = i / 8; p.push([rz + (b - rz) * Math.pow(t, .55), cy + .02 + (s - cy - .02) * t]); }
+ return p;
+}
+const xAt = (u, y, k, s) => X0 + u * L + (u > .8 ? Math.pow((u - .8) / .2, 2) * .7 * (y - k) / (s - k) : 0);
+function govdeTex() {
+ const c = document.createElement('canvas'); c.width = 1024; c.height = 768; const g = c.getContext('2d');
+ const py = y => (1 - (y + 1) / 3) * 768;
+ for (let x = 0; x < 1024; x++) {
+  const u = x / 1023, s = shF(u);
+  g.fillStyle = '#233c55'; g.fillRect(x, 0, 1, 768);
+  g.fillStyle = '#3a1d1a'; g.fillRect(x, py(.0), 1, 768);
+  g.fillStyle = '#eef0ec'; g.fillRect(x, py(.11), 1, py(.0) - py(.11));
+  g.fillStyle = '#c9d0d4'; g.fillRect(x, py(s - .05), 1, py(s - .09) - py(s - .05));
+  if (u > .34 && u < .62) { const m = Math.sin((u - .34) / .28 * Math.PI), h = .03 + .06 * Math.sqrt(m), c0 = .82 - (u - .34) * .1; g.fillStyle = '#05080b'; g.fillRect(x, py(c0 + h), 1, py(c0 - h) - py(c0 + h)); }
+  if (u > .66 && u < .69) { g.fillStyle = '#05080b'; g.fillRect(x, py(.97), 1, py(.91) - py(.97)); }
+ }
+ const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+}
+function govde() {
+ const pos = [], uv = [], idx = [];
+ for (const side of [1, -1]) {
+  const base = pos.length / 3;
+  for (let i = 0; i <= NS; i++) {
+   const u = i / NS, k = klF(u), s = shF(u);
+   for (const [z, y] of kesit(u)) { pos.push(xAt(u, y, k, s), y, side * z); uv.push(u, (y + 1) / 3); }
+  }
+  for (let i = 0; i < NS; i++) for (let j = 0; j < NP; j++) {
+   const a = base + i * (NP + 1) + j, b = a + NP + 1;
+   side > 0 ? idx.push(a, b, a + 1, b, b + 1, a + 1) : idx.push(a, a + 1, b, b, a + 1, b + 1);
+  }
+ }
+ // ayna (kıç)
+ const p0 = kesit(0), k0 = klF(0), s0 = shF(0), c = pos.length / 3;
+ pos.push(X0, (k0 + s0) / 2, 0); uv.push(0, ((k0 + s0) / 2 + 1) / 3);
+ const ring = [...p0.slice().reverse(), ...p0.map(([z, y]) => [-z, y])];
+ ring.forEach(([z, y]) => { pos.push(X0, y, z); uv.push(0, (y + 1) / 3); });
+ for (let i = 0; i < ring.length - 1; i++) idx.push(c, c + 1 + i, c + 2 + i);
+ const g = new T.BufferGeometry();
+ g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+ return g;
+}
+function guverte() {
+ const pos = [], idx = [];
+ for (let i = 0; i <= NS; i++) {
+  const u = i / NS, p = kesit(u), [z, y] = p[p.length - 1], x = xAt(u, y, klF(u), shF(u));
+  const iz = x > -3.75 && x < 2.3 ? Math.min(1.45, z) : 0, iy = iz ? y + .02 : y + .06;
+  pos.push(x, y, z, x, iy, iz, x, iy, -iz, x, y, -z);
+ }
+ for (let i = 0; i < NS; i++) { const a = i * 4, b = a + 4; for (const k of [0, 1, 2]) if (k !== 1 || !pos[a * 3 + 5] || !pos[b * 3 + 5]) idx.push(a + k, b + k, a + k + 1, a + k + 1, b + k, b + k + 1); }
+ const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+// sintine suyu yüzeyi: gövdenin y=h düzlemiyle kesiti
+function sintineGeo(h, f = .97) {
+ const pos = [], idx = [];
+ for (let i = 0; i <= NS; i++) {
+  const u = i / NS, p = kesit(u); let w = 0;
+  if (p[0][1] < h) for (let j = 1; j < p.length; j++) if (p[j][1] >= h) { const [z0, y0] = p[j - 1], [z1, y1] = p[j]; w = z0 + (z1 - z0) * (h - y0) / (y1 - y0); break; }
+  const x = X0 + u * L; pos.push(x, h, w * f, x, h, -w * f);
+ }
+ for (let i = 0; i < NS; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+ const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function daralt(g, y0, k) { const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, a.getZ(i) * Math.max(.55, 1 - (a.getY(i) - y0) * k)); g.computeVertexNormals(); return g; }
+function ekstrude(pts, d, bevel = .04) {
+ const sh = new T.Shape(); pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+ const g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 4 });
+ g.translate(0, 0, -d / 2); return g;
+}
+const G = {
+ hull: govde(), deck: guverte(),
+ cabin: ekstrude([[-3.8, 1.2], [2.4, 1.3], [.95, 2.35], [-3.4, 2.45], [-3.85, 2.38]], 3.05),
+ glass: ekstrude([[-3.35, 1.8], [1.86, 1.8], [1.1, 2.29], [-3.15, 2.33]], 3.2, 0),
+ fly: ekstrude([[-5.25, 2.4], [.3, 2.4], [.05, 2.78], [-5.25, 2.78]], 2.7),
+ flyGlass: ekstrude([[-.05, 2.78], [.28, 2.78], [.12, 3.05], [-.15, 3.05]], 2.4, 0),
+ top: ekstrude([[-3.5, 3.45], [-.55, 3.45], [-.75, 3.53], [-3.45, 3.53]], 2.75, .03),
+ water: new T.PlaneGeometry(320, 320, 150, 150)
+};
+daralt(G.cabin, 1.2, .13); daralt(G.glass, 1.2, .13); daralt(G.fly, 2.4, .1); daralt(G.flyGlass, 2.4, .1); daralt(G.top, 3.4, .05);
+G.water.rotateX(-Math.PI / 2);
+const HULLTEX = govdeTex();
+const WBASE = Float32Array.from(G.water.attributes.position.array);
+function yaziTex(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
+function akuCiz(g, w, h) { g.fillStyle = '#1a1e22'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2f2f2'; g.font = 'bold 40px system-ui, -apple-system, sans-serif'; g.fillText('12 V', 20, 60); g.font = '22px system-ui, -apple-system, sans-serif'; g.fillStyle = '#9aa5ab'; g.fillText('Ev aküsü', 20, 98); g.fillStyle = '#c0392b'; g.fillRect(200, 20, 36, 36); }
+// sabit tohumlu rastgele: her açılışta aynı doku
+let tohum = 7; const rnd = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+function tikCiz(g, w, h) {
+ const r = ['#8a5a34', '#94633b', '#7f5230', '#8f5f38', '#865733'];
+ for (let i = 0; i < 8; i++) { const y = i * 64; g.fillStyle = r[i % 5]; g.fillRect(0, y, w, 62);
+  for (let k = 0; k < 26; k++) { g.fillStyle = `rgba(40,20,8,${rnd() * .14})`; g.fillRect(0, y + rnd() * 62, w, 1 + rnd() * 2); }
+  g.fillStyle = 'rgba(30,15,6,.5)'; g.fillRect(((i * 197) % w), y, 2, 62);
+  g.fillStyle = '#e6dcc6'; g.fillRect(0, y + 62, w, 2); }
+}
+function cevizCiz(g, w, h) {
+ g.fillStyle = '#3f2819'; g.fillRect(0, 0, w, h);
+ for (let i = 0; i < 160; i++) { const y = rnd() * h; g.strokeStyle = rnd() < .5 ? `rgba(28,15,7,${.05 + rnd() * .1})` : `rgba(110,72,44,${.05 + rnd() * .08})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * .012 + i) * 5); g.stroke(); }
+}
+function dolapCiz(g, w, h) {
+ cevizCiz(g, w, h); g.strokeStyle = 'rgba(15,8,3,.85)'; g.lineWidth = 3;
+ for (let i = 0; i < 3; i++) g.strokeRect(i * w / 3 + 5, 8, w / 3 - 10, h - 30);
+ g.fillStyle = '#1a120c'; g.fillRect(0, h - 18, w, 18);
+}
+function tavanCiz(g, w, h) {
+ g.fillStyle = '#efe9df'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,105,85,.14)'; g.lineWidth = 1.5;
+ for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(i * w / 8, 0); g.lineTo(i * w / 8, h); g.stroke(); }
+ for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(0, i * h / 4); g.lineTo(w, i * h / 4); g.stroke(); }
+}
+function kumasCiz(g, w, h) {
+ g.fillStyle = '#ddd4c3'; g.fillRect(0, 0, w, h);
+ for (let y = 0; y < h; y += 2) { g.fillStyle = `rgba(90,75,55,${rnd() * .08})`; g.fillRect(0, y, w, 1); }
+ for (let x = 0; x < w; x += 2) { g.fillStyle = `rgba(255,255,255,${rnd() * .06})`; g.fillRect(x, 0, 1, h); }
+}
+function ocakCiz(g, w, h) { g.fillStyle = '#0c0f12'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3c454c'; g.lineWidth = 4; [[.3, .5, .2], [.72, .35, .14], [.72, .72, .12]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x * w, y * h, r * w, 0, 7); g.stroke(); }); }
+function golgeCiz(g, w, h) { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(0,0,0,.6)'); r.addColorStop(.6, 'rgba(0,0,0,.3)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); }
+// kenarları yuvarlatılmış kutu
+function ykutu(w, h, d, r) {
+ const s = new T.Shape(); s.moveTo(-w / 2 + r, -h / 2 + r); s.lineTo(w / 2 - r, -h / 2 + r); s.lineTo(w / 2 - r, h / 2 - r); s.lineTo(-w / 2 + r, h / 2 - r); s.lineTo(-w / 2 + r, -h / 2 + r);
+ const g = new T.ExtrudeGeometry(s, { depth: Math.max(.002, d - 2 * r), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 3, curveSegments: 2 });
+ g.translate(0, 0, -Math.max(.002, d - 2 * r) / 2); return g;
+}
+function kutuCiz(g, w, h) { g.fillStyle = '#f4f5f3'; g.fillRect(0, 0, w, h); g.fillStyle = '#0E1F38'; g.font = 'bold 30px system-ui, -apple-system, sans-serif'; g.fillText('PRUVATEK', 22, 104); g.fillStyle = '#F0B46B'; g.beginPath(); g.arc(214, 40, 10, 0, 7); g.fill(); g.fillStyle = '#8a969c'; g.fillRect(22, 130, 140, 6); g.fillRect(22, 146, 100, 6); }
+function panoCiz(g, w, h) { g.fillStyle = '#2b3238'; g.fillRect(0, 0, w, h); const ad = ['Salon', 'Kokpit', 'Güverte', 'Seyir F.', 'Sintine', 'Buzdolabı', 'VHF', 'Priz']; for (let i = 0; i < 8; i++) { const x = 20 + (i % 4) * 88, y = 30 + Math.floor(i / 4) * 130; g.fillStyle = '#111'; g.fillRect(x, y, 60, 70); g.fillStyle = i === 4 ? '#c0392b' : '#e8e8e8'; g.fillRect(x + 20, y + 12, 20, 30); g.fillStyle = '#cfd6da'; g.font = '16px system-ui, -apple-system, sans-serif'; g.fillText(ad[i], x, y + 96); } }
+function ekranCiz(g, w, h) {
+ g.fillStyle = '#0E1F38'; g.fillRect(0, 0, w, h); g.fillStyle = '#F3EFE5'; g.font = 'bold 30px system-ui, -apple-system, sans-serif'; g.fillText('Deniz Yıldızı', 24, 48);
+ g.fillStyle = disarida() ? '#F0B46B' : '#9FD8C0'; g.beginPath(); g.arc(w - 36, 38, 9, 0, 7); g.fill();
+ if (DS.sayfa === 'konum') { haritaCiz(g, 24, 70, w - 48, h - 86, DS.kay); return; }
+ [[DS.kara ? 'Akü · şarjda' : 'Akü', voltaj()], ['Sintine', 'Kuru'], ['Konum', disarida() ? 'Uzaklaşıyor' : 'Yerinde']].forEach(([a, b], i) => { const x = 24 + i * 160; g.fillStyle = '#16294A'; g.fillRect(x, 74, 148, 92); g.fillStyle = '#B4AC9A'; g.font = '20px system-ui, -apple-system, sans-serif'; g.fillText(a, x + 14, 104); g.fillStyle = i === 2 && disarida() ? '#F0B46B' : '#F3EFE5'; g.font = 'bold 28px system-ui, -apple-system, sans-serif'; g.fillText(b, x + 14, 146); });
+ [['Salon ışığı', DS.salon], ['Kokpit ışığı', DS.kokpit], ['Güverte ışığı', DS.guverte]].forEach(([a, on], i) => { const y = 190 + i * 46; g.fillStyle = '#0D1D36'; g.fillRect(24, y, w - 48, 38); g.fillStyle = '#F3EFE5'; g.font = '22px system-ui, -apple-system, sans-serif'; g.fillText(a, 40, y + 27); g.fillStyle = on ? '#F0B46B' : '#5D6D84'; g.beginPath(); g.arc(w - 89, y + 19, 11, 0, 7); g.arc(w - 55, y + 19, 11, 0, 7); g.fill(); g.fillRect(w - 89, y + 8, 34, 22); g.fillStyle = '#F3EFE5'; g.beginPath(); g.arc(on ? w - 55 : w - 89, y + 19, 8, 0, 7); g.fill(); });
+}
+const tup = (pts, r, mat) => new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), 64, r, 6, false), mat);
+
+/* ---------- dünya (sahne) ---------- */
+function dunya(renderer, icMekan = false) {
+ const sc = new T.Scene();
+ sc.fog = new T.FogExp2(0x0b1d29, .011);
+ const skyMat = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
+  vertexShader: 'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec3 v;void main(){float h=max(v.y,0.);vec3 a=vec3(.11,.2,.27),b=vec3(.015,.04,.075);vec3 c=mix(a,b,pow(h,.45));c+=vec3(.25,.14,.07)*pow(1.-h,10.)*max(0.,dot(normalize(v.xz+1e-4),normalize(vec2(-.6,-1.))));gl_FragColor=vec4(c,1.);}' });
+ const sky = new T.Mesh(new T.SphereGeometry(300, 32, 16), skyMat); sc.add(sky);
+ // ortam yansıması
+ const env = new T.Scene(); env.add(sky.clone());
+ [[-30, 4, 20, 0xffc27a], [25, 3, -30, 0xffd49a], [-60, 20, -80, 0xe8eef5]].forEach(([x, y, z, c]) => { const m = new T.Mesh(new T.SphereGeometry(4, 8, 8), new T.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); env.add(m); });
+ const pm = new T.PMREMGenerator(renderer); sc.environment = pm.fromScene(env, .02).texture; pm.dispose();
+ // yıldızlar, ay
+ const sp = []; for (let i = 0; i < 1400; i++) { const a = Math.random() * 6.283, e = Math.acos(1 - Math.random() * .9); sp.push(Math.cos(a) * Math.sin(e) * 280, Math.cos(e) * 280, Math.sin(a) * Math.sin(e) * 280); }
+ const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
+ sc.add(new T.Points(sg, new T.PointsMaterial({ color: 0xcfe0ff, size: 1.3, sizeAttenuation: false, fog: false, transparent: true, opacity: .8 })));
+ const moon = new T.Mesh(new T.SphereGeometry(6, 24, 12), new T.MeshBasicMaterial({ color: 0xf3efe2, fog: false })); moon.position.set(-110, 75, -170); sc.add(moon);
+ // tepeler ve kasaba ışıkları
+ const hg = new T.CylinderGeometry(200, 200, 1, 160, 1, true), hp = hg.attributes.position;
+ for (let i = 0; i < hp.count; i++) { if (hp.getY(i) > 0) { const a = Math.atan2(hp.getZ(i), hp.getX(i)); hp.setY(i, 6 + 14 * Math.abs(Math.sin(a * 2.3)) + 7 * Math.sin(a * 7.1) ** 2 + 3 * Math.sin(a * 19)); } else hp.setY(i, -1); }
+ sc.add(new T.Mesh(hg, new T.MeshBasicMaterial({ color: 0x07121a, fog: false, side: T.DoubleSide })));
+ const tl = []; for (let i = 0; i < 260; i++) { const a = -2.4 + Math.random() * 1.6; tl.push(Math.cos(a) * 190, .5 + Math.random() * Math.random() * 9, Math.sin(a) * 190); }
+ const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(tl, 3));
+ sc.add(new T.Points(tg, new T.PointsMaterial({ color: 0xffc27a, size: 2, sizeAttenuation: false, fog: false })));
+ // ışıklar
+ sc.add(new T.HemisphereLight(0x5b7a92, 0x0a141b, .55));
+ const ml = new T.DirectionalLight(0xbcd2ee, .7); ml.position.set(-40, 50, -60); sc.add(ml);
+ const kl = new T.DirectionalLight(0xffc89a, .25); kl.position.set(30, 10, 40); sc.add(kl);
+ // deniz
+ const deniz = new T.Mesh(G.water, new T.MeshStandardMaterial({ color: 0x0a2230, roughness: .14, metalness: .35, envMapIntensity: 1.2 })); deniz.renderOrder = 2; sc.add(deniz);
+ // iskele
+ const tah = new T.MeshStandardMaterial({ color: 0x6b5643, roughness: .85 });
+ const pon = new T.Mesh(new T.BoxGeometry(16, .35, 1.6), tah); pon.position.set(0, .28, -3.15); sc.add(pon);
+ const yuz = new T.Mesh(new T.BoxGeometry(16, .5, 1.5), new T.MeshStandardMaterial({ color: 0x9aa3a6, roughness: .9 })); yuz.position.set(0, -.1, -3.15); sc.add(yuz);
+ const ana = new T.Mesh(new T.BoxGeometry(2.2, .35, 40), tah); ana.position.set(-9.3, .28, 0); sc.add(ana);
+ const metal = new T.MeshStandardMaterial({ color: 0xc9d0d4, metalness: .9, roughness: .25 });
+ const pole = new T.Mesh(new T.CylinderGeometry(.06, .08, 3.4, 8), new T.MeshStandardMaterial({ color: 0x2b3238, roughness: .6 })); pole.position.set(6.6, 2.1, -3.7); sc.add(pole);
+ const bulb = new T.Mesh(new T.SphereGeometry(.18, 12, 8), new T.MeshBasicMaterial({ color: 0xffd9a0 })); bulb.position.set(6.6, 3.85, -3.7); sc.add(bulb);
+ const pl = new T.PointLight(0xffbf78, 1.4, 18, 2); pl.position.set(6.6, 3.7, -3.7); sc.add(pl);
+ const pl2 = new T.PointLight(0xffbf78, 1.6, 20, 2); pl2.position.set(-9.3, 3.2, -6); sc.add(pl2);
+ // elektrik dolabı
+ const ped = new T.Mesh(new T.BoxGeometry(.3, .9, .3), new T.MeshStandardMaterial({ color: 0xe8ebea, roughness: .5 })); ped.position.set(-3.2, .9, -3.4); sc.add(ped);
+ const led = new T.Mesh(new T.SphereGeometry(.05, 8, 6), new T.MeshBasicMaterial({ color: 0x3dba6e })); led.position.set(-3.2, 1.2, -3.24); sc.add(led);
+ // komşu tekneler (aynı gövde, farklı ölçek)
+ const komsu = [];
+ const kHull = new T.MeshStandardMaterial({ color: 0xb9c1c5, roughness: .35 }), kDeck = new T.MeshStandardMaterial({ color: 0xc8c3b8, roughness: .8 });
+ const kMast = new T.MeshStandardMaterial({ color: 0xbfc6cc, metalness: .7, roughness: .3 });
+ const istM = new T.LineBasicMaterial({ color: 0x8a959c, transparent: true, opacity: .6 });
+ [[-2.5, 7.6, .8, 1], [0, -7.3, .95, 1], [-1, 14, .85, 0], [0, -14.4, .9, 1], [-1, 21, .9, 1], [-1, -21.5, .85, 1], [20, -9, .8, 1], [22, 8, .8, 1]].forEach(([x, z, s, mast], i) => {
+  const g = new T.Group(), hm = new T.Mesh(G.hull, kHull), dm = new T.Mesh(G.deck, kDeck);
+  if (mast) {
+   hm.scale.set(s, .6 * s, .72 * s); dm.scale.copy(hm.scale); g.add(hm, dm);
+   const top = 15 * s;
+   const m = new T.Mesh(new T.CylinderGeometry(.07, .09, top, 6), kMast); m.position.set(.6, top / 2 + .8, 0); g.add(m);
+   const al = new T.Mesh(new T.SphereGeometry(.09, 6, 4), new T.MeshBasicMaterial({ color: 0xffffff })); al.position.set(.6, top + .85, 0); g.add(al);
+   const bm = new T.Mesh(new T.CylinderGeometry(.06, .06, 4.6 * s, 6), kMast); bm.rotation.z = Math.PI / 2; bm.position.set(.6 - 2.3 * s, 2.0, 0); g.add(bm);
+   const sail = new T.Mesh(new T.CylinderGeometry(.16, .16, 4.4 * s, 8), new T.MeshStandardMaterial({ color: 0x23405a, roughness: .8 })); sail.rotation.z = Math.PI / 2; sail.position.set(.6 - 2.3 * s, 2.2, 0); g.add(sail);
+   const lg = new T.BufferGeometry().setFromPoints([new T.Vector3(6.3 * s, 1.0, 0), new T.Vector3(.6, top + .8, 0), new T.Vector3(-6.2 * s, .9, 0)]); g.add(new T.Line(lg, istM));
+  } else { hm.scale.setScalar(s); dm.scale.setScalar(s); g.add(hm, dm); const c = new T.Mesh(G.cabin, kHull); c.scale.setScalar(s); g.add(c); }
+  g.position.set(x, 0, z); if (i > 5) g.rotation.y = Math.PI / 2; g.userData.ph = i; sc.add(g); komsu.push(g);
+ });
+
+ /* bizim tekne */
+ const boat = new T.Group(); sc.add(boat);
+ const M = {
+  hull: new T.MeshPhysicalMaterial({ map: HULLTEX, roughness: .22, clearcoat: .8, clearcoatRoughness: .15, side: T.DoubleSide, envMapIntensity: .9 }),
+  white: new T.MeshPhysicalMaterial({ color: 0xf2f3f0, roughness: .3, clearcoat: .6, side: T.DoubleSide }),
+  deck: new T.MeshStandardMaterial({ color: 0xe6e5e0, roughness: .8, side: T.DoubleSide }),
+  glass: new T.MeshPhysicalMaterial({ color: 0x0a1116, roughness: .04, metalness: .7, envMapIntensity: 1.6, clearcoat: 1, emissive: 0xff9433, emissiveIntensity: 0 }),
+  teak: new T.MeshStandardMaterial({ color: 0x8e6440, roughness: .8 })
+ };
+ const ekle = m => { boat.add(m); return m; };
+ ekle(new T.Mesh(G.hull, M.hull)); ekle(new T.Mesh(G.deck, M.deck));
+ const dis = [ekle(new T.Mesh(G.cabin, M.white)), ekle(new T.Mesh(G.glass, M.glass))];
+ // kamaranın kıç yüzü: cam bölme ve sürgülü kapı (içeri girerken iç duvarla aynı görünür)
+ const kapiD = ekle(new T.Mesh(new T.PlaneGeometry(2.6, .79), M.glass)); kapiD.position.set(-3.905, 1.655, 0); kapiD.rotation.y = -Math.PI / 2; dis.push(kapiD);
+ [-1.3, -.45, .45, 1.3].forEach(z => { const f = ekle(new T.Mesh(new T.BoxGeometry(.03, .8, .035), metal)); f.position.set(-3.915, 1.655, z); dis.push(f); });
+ [1.26, 2.05].forEach(y => { const f = ekle(new T.Mesh(new T.BoxGeometry(.03, .035, 2.63), metal)); f.position.set(-3.915, y, 0); dis.push(f); });
+ ekle(new T.Mesh(G.fly, M.white)); ekle(new T.Mesh(G.flyGlass, M.glass)); ekle(new T.Mesh(G.top, M.white));
+ ekle(new T.Mesh(new T.BoxGeometry(.75, .1, 3.7), M.teak)).position.set(X0 - .35, .3, 0);
+ const cock = ekle(new T.Mesh(new T.BoxGeometry(.6, .45, 2.6), M.white)); cock.position.set(-5.7, 1.45, 0);
+ ekle(new T.Mesh(new T.BoxGeometry(2.45, .02, 3.2), M.teak)).position.set(-5.12, 1.272, 0); // kokpit tik zemini
+ ekle(new T.Mesh(ykutu(.56, .1, 2.5, .04), new T.MeshStandardMaterial({ color: 0xe3dccd, roughness: .95 }))).position.set(-5.7, 1.72, 0); // kıç oturma minderi
+ [[-3.3, 1.2], [-3.3, -1.2], [-.85, 1.2], [-.85, -1.2]].forEach(([x, z]) => ekle(new T.Mesh(new T.CylinderGeometry(.035, .035, .7, 8), metal)).position.set(x, 3.1, z));
+ ekle(new T.Mesh(new T.BoxGeometry(.5, .5, .9), M.white)).position.set(-.5, 3.0, .45);
+ ekle(new T.Mesh(new T.BoxGeometry(.6, .35, 1.6), M.deck)).position.set(-1.6, 2.95, .3);
+ ekle(new T.Mesh(new T.CylinderGeometry(.32, .32, .16, 20), M.white)).position.set(-1.6, 3.62, 0);
+ const gps = ekle(new T.Mesh(new T.SphereGeometry(.1, 12, 8, 0, 6.3, 0, 1.6), M.white)); gps.position.set(-2.8, 3.55, .7);
+ ekle(new T.Mesh(new T.CylinderGeometry(.025, .03, .8, 6), metal)).position.set(-.9, 3.9, 0);
+ ekle(new T.Mesh(new T.SphereGeometry(.06, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff }))).position.set(-.9, 4.32, 0);
+ ekle(new T.Mesh(new T.SphereGeometry(.05, 6, 4), new T.MeshBasicMaterial({ color: 0xff3b30 }))).position.set(2.2, 2.0, -1.55);
+ ekle(new T.Mesh(new T.SphereGeometry(.05, 6, 4), new T.MeshBasicMaterial({ color: 0x34c759 }))).position.set(2.2, 2.0, 1.55);
+ // küpeşte
+ for (const sd of [1, -1]) {
+  const pts = []; for (let u = .3; u <= .985; u += .035) { const p = kesit(u), [z, y] = p[p.length - 1]; pts.push([xAt(u, y, klF(u), shF(u)) - .05, y + .62, sd * Math.max(0, z - .09)]); }
+  pts.push([X0 + L + .55, shF(1) + .6, 0]); ekle(tup(pts, .018, metal));
+  for (let u = .32; u < .95; u += .09) { const p = kesit(u), [z, y] = p[p.length - 1]; ekle(new T.Mesh(new T.CylinderGeometry(.015, .015, .62, 5), metal)).position.set(xAt(u, y, klF(u), shF(u)), y + .31, sd * (z - .09)); }
+ }
+ // iç (içini göster modunda)
+ const ic = new T.Group(); boat.add(ic); ic.visible = false;
+ const glow = c => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .6, roughness: .4 });
+ const motorM = new T.MeshStandardMaterial({ color: 0x47525a, metalness: .6, roughness: .4 });
+ [.62, -.62].forEach(z => { const m = new T.Mesh(new T.BoxGeometry(1.2, .7, .65), motorM); m.position.set(-4.3, -.05, z); ic.add(m); });
+ const batM = glow(0x3dba6e);
+ const akuTex = new T.MeshStandardMaterial({ map: yaziTex(256, 128, akuCiz), roughness: .6 }), kirmizi = new T.MeshStandardMaterial({ color: 0xc0392b }), siyah = new T.MeshStandardMaterial({ color: 0x111111 });
+ const aku = new T.Group(); [.1, .55].forEach(z => { const b = new T.Mesh(new T.BoxGeometry(.5, .3, .38), [akuTex, akuTex, siyah, siyah, akuTex, akuTex]); b.position.set(0, 0, z); aku.add(b); const s = new T.Mesh(new T.BoxGeometry(.51, .03, .39), batM); s.position.set(0, .13, z); aku.add(s); [[-.15, kirmizi], [.15, siyah]].forEach(([x, m]) => { const t = new T.Mesh(new T.CylinderGeometry(.03, .03, .06, 10), m); t.position.set(x, .18, z); aku.add(t); }); });
+ aku.position.set(-2.6, -.08, 0); ic.add(aku);
+ const pompa = new T.Mesh(new T.CylinderGeometry(.09, .11, .26, 16), glow(0xe3cf9c)); pompa.position.set(-2.0, -.52, 0); ic.add(pompa);
+ const kutuM = glow(0xe3cf9c), kutu = new T.Group(); kutu.add(new T.Mesh(new T.BoxGeometry(.3, .22, .08), new T.MeshStandardMaterial({ map: yaziTex(256, 188, kutuCiz), roughness: .5 }))); const kled = new T.Mesh(new T.SphereGeometry(.012, 8, 6), kutuM); kled.position.set(.1, .07, -.045); kutu.add(kled); kutu.position.set(-2.4, 1.78, 1.25); ic.add(kutu);
+ ic.add(tup([[-2.0, -.4, 0], [-3.5, .2, .6], [-5.4, .55, 1.65], [X0 + .3, .62, 1.75]], .03, new T.MeshStandardMaterial({ color: 0x9aa3a6 })));
+ const bilgeM = new T.MeshStandardMaterial({ color: 0x2a86a3, transparent: true, opacity: .85, roughness: .1, emissive: 0x0b3b4a, emissiveIntensity: .5, side: T.DoubleSide });
+ // gövdenin içinde deniz görünmesin: yalnızca derinliğe yazan su hattı kapağı
+ const maske = new T.Mesh(sintineGeo(.1, 1), new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide })); maske.renderOrder = 1; boat.add(maske);
+ const bilge = new T.Mesh(sintineGeo(-.6), bilgeM); ic.add(bilge); let lastH = -.6;
+ // halatlar, kablo, usturmaçalar
+ const halatM = new T.MeshStandardMaterial({ color: 0xd7cdb8, roughness: .9 });
+ // halatlar her karede teknedeki babadan iskeleye gerilir (tekne batınca aşağı çekilir)
+ const ipGeo = new T.CylinderGeometry(.03, .03, 1, 6); ipGeo.translate(0, .5, 0);
+ const halatlar = [[[-5.6, 1.25, -1.9], [-5.0, .5, -3.0]], [[3.6, 1.45, -1.75], [4.2, .5, -3.0]]].map(([a, b]) => { const m = new T.Mesh(ipGeo, halatM); m.userData = { a: new T.Vector3(...a), b: new T.Vector3(...b) }; sc.add(m); return m; });
+ const yukari = new T.Vector3(0, 1, 0), _p = new T.Vector3(), _d = new T.Vector3();
+ const ipGer = m => { _p.copy(m.userData.a); boat.localToWorld(_p); _d.subVectors(m.userData.b, _p); m.position.copy(_p); m.scale.set(1, _d.length(), 1); m.quaternion.setFromUnitVectors(yukari, _d.normalize()); };
+ const kablo = tup([[-3.2, .6, -3.3], [-3.6, .35, -2.6], [-4.2, 1.1, -1.95]], .025, new T.MeshStandardMaterial({ color: 0xf0f0f0, roughness: .6 }));
+ sc.add(kablo);
+ const marina = [pon, yuz, ana, pole, bulb, ped, led];
+ // batan teknenin çevresinde yağ lekesi
+ const yag = new T.Mesh(new T.PlaneGeometry(7, 4.5), new T.MeshBasicMaterial({ map: yaziTex(256, 256, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(120,90,160,.32)'); r.addColorStop(.35, 'rgba(70,150,120,.24)'); r.addColorStop(.65, 'rgba(190,160,80,.16)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }));
+ const halkalar = new T.Group(); halkalar.position.set(-5.2, .1, .3); sc.add(halkalar);
+ for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.RingGeometry(1.1, 1.22, 48), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: T.DoubleSide })); r.rotation.x = -Math.PI / 2; r.renderOrder = 3; halkalar.add(r); }
+ yag.rotation.x = -Math.PI / 2; yag.position.set(-6.8, .09, .6); yag.renderOrder = 3; sc.add(yag);
+ // koy: demir zinciri, Pruvatek'in izin verdiği çember, sürüklenme izi
+ const koy = new T.Group(); sc.add(koy);
+ const halka = new T.Group(); koy.add(halka);
+ const halkaM = new T.MeshBasicMaterial({ color: 0xd6bf88, transparent: true, opacity: .85, side: T.DoubleSide, depthWrite: false });
+ for (let i = 0; i < 40; i++) { const r = new T.Mesh(new T.RingGeometry(7.3, 7.5, 3, 1, i / 40 * 6.283, 6.283 / 80), halkaM); r.rotation.x = -Math.PI / 2; halka.add(r); }
+ halka.position.set(1.5, .1, 0); halka.renderOrder = 3;
+ const iz = new T.Group(); koy.add(iz);
+ const izM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .35, depthWrite: false });
+ for (let i = 0; i < 11; i++) { const d = new T.Mesh(new T.CircleGeometry(.16, 12), izM); d.rotation.x = -Math.PI / 2; d.position.set(-7.5 * i / 14, .1, 9 * i / 14); iz.add(d); }
+ const zincir = new T.Mesh(new T.CylinderGeometry(.025, .025, 1, 6), new T.MeshStandardMaterial({ color: 0x8a9298, metalness: .8, roughness: .4 }));
+ { const a = new T.Vector3(6.55, 1.45, 0), b = new T.Vector3(9.4, -.6, 0), d = b.clone().sub(a); zincir.geometry.translate(0, .5, 0); zincir.position.copy(a); zincir.scale.y = d.length(); zincir.quaternion.setFromUnitVectors(yukari, d.normalize()); }
+ boat.add(zincir);
+ [-4.5, -1.5, 1.5].forEach(x => { const f = new T.Mesh(new T.CylinderGeometry(.14, .14, .7, 10), new T.MeshStandardMaterial({ color: 0x1d3c57, roughness: .6 })); f.position.set(x, .75, -2.13); boat.add(f); });
+ const salon = new T.PointLight(0xffb46b, 0, 9, 2); salon.position.set(-.8, 2.0, 0); boat.add(salon);
+ const spot = { kutu, aku, pompa, gps, isik: cock };
+ let isiklar = () => {}, ekranYenile = () => {};
+ if (icMekan) {
+  ic.visible = true;
+  const oda = new T.Group(); boat.add(oda);
+  const ekleO = (g, m, x, y, z) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); oda.add(o); return o; };
+  const kut = (w, h, d, m, x, y, z) => ekleO(new T.BoxGeometry(w, h, d), m, x, y, z);
+  const yum = (w, h, d, r, m, x, y, z) => ekleO(ykutu(w, h, d, r), m, x, y, z);
+  const F = .5, TV = 2.25, X1 = -3.7, X2 = 1.9, Z = 1.3, KD = 1.26, KY = 2.05; // KD: kokpit zemini, KY: kapı üstü
+  const tekrar = (t, x, y) => { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(x, y); return t; };
+  const tik = new T.MeshStandardMaterial({ map: tekrar(yaziTex(512, 512, tikCiz), 1, 1), roughness: .5 });
+  const ceviz = new T.MeshStandardMaterial({ map: tekrar(yaziTex(512, 256, cevizCiz), 3, 1), roughness: .42 });
+  const cevizP = new T.MeshPhysicalMaterial({ map: yaziTex(512, 256, cevizCiz), roughness: .28, clearcoat: .9, clearcoatRoughness: .08 });
+  const dolap = new T.MeshStandardMaterial({ map: yaziTex(512, 256, dolapCiz), roughness: .4 });
+  const tavan = new T.MeshStandardMaterial({ map: yaziTex(512, 256, tavanCiz), roughness: .8 });
+  const krem = new T.MeshStandardMaterial({ color: 0xefeae0, roughness: .7 });
+  const kumas = new T.MeshStandardMaterial({ map: tekrar(yaziTex(256, 256, kumasCiz), 2, 2), roughness: .95 });
+  const tezgah = new T.MeshPhysicalMaterial({ color: 0xe9e7e2, roughness: .22, clearcoat: .6 });
+  const koyu = new T.MeshStandardMaterial({ color: 0x1c2328, roughness: .35, metalness: .3 });
+  const parlak = new T.MeshPhysicalMaterial({ color: 0x0d1114, roughness: .15, clearcoat: 1 });
+  const krom = new T.MeshStandardMaterial({ color: 0xdfe4e8, metalness: 1, roughness: .16 });
+  const celik = new T.MeshStandardMaterial({ color: 0x80898f, metalness: .9, roughness: .3 });
+  const cam = new T.MeshPhysicalMaterial({ color: 0x0d2230, roughness: .05, transparent: true, opacity: .26, depthWrite: false });
+  const golgeM = new T.MeshBasicMaterial({ map: yaziTex(128, 128, golgeCiz), transparent: true, depthWrite: false });
+  const golge = (w, d, x, z) => { ekleO(new T.PlaneGeometry(w, d), golgeM, x, F + .024, z).rotation.x = -Math.PI / 2; };
+  const lamba = () => new T.MeshBasicMaterial({ color: 0x2a2622 });
+  const salonM = lamba(), kokM = lamba(), gM = lamba();
+  // zemin: tik ve holly, ambar kapağı açık
+  const zs = new T.Shape(); zs.moveTo(X1, -Z); zs.lineTo(X2, -Z); zs.lineTo(X2, Z); zs.lineTo(X1, Z); zs.lineTo(X1, -Z);
+  const del = new T.Path(); del.moveTo(-2.95, -.6); del.lineTo(-2.95, .6); del.lineTo(-1.75, .6); del.lineTo(-1.75, -.6); del.lineTo(-2.95, -.6); zs.holes.push(del);
+  const zg = new T.ShapeGeometry(zs); zg.rotateX(-Math.PI / 2); ekleO(zg, tik, 0, F + .02, 0);
+  kut(1.24, .06, .05, celik, -2.35, F + .01, -.62); kut(1.24, .06, .05, celik, -2.35, F + .01, .62); kut(.05, .06, 1.24, celik, -2.97, F + .01, 0); kut(.05, .06, 1.24, celik, -1.73, F + .01, 0);
+  // yan duvarlar, pencereler, kayıtlar, stor perdeler, gizli led
+  for (const sd of [1, -1]) {
+   kut(X2 - X1, 1.78 - F, .04, ceviz, (X1 + X2) / 2, (F + 1.78) / 2, sd * Z);
+   kut(X2 - .6 - X1, .42, .02, cam, (X1 + X2 - .6) / 2, 1.99, sd * Z);
+   kut(X2 - .6 - X1, .06, .04, krem, (X1 + X2 - .6) / 2, TV - .03, sd * Z);
+   kut(X2 - X1, .03, .08, cevizP, (X1 + X2) / 2, 1.795, sd * (Z - .035));
+   [-2.6, -1.4, -.2, .9].forEach(x => kut(.05, .42, .05, koyu, x, 1.99, sd * Z));
+   ekleO(new T.CylinderGeometry(.035, .035, X2 - .7 - X1, 10), krem, (X1 + X2 - .7) / 2, TV - .09, sd * (Z - .05)).rotation.z = Math.PI / 2;
+   kut(X2 - .8 - X1, .012, .02, salonM, (X1 + X2 - .8) / 2, TV - .02, sd * (Z - .14));
+  }
+  // ön: gösterge tablası altında duvar, ön cam
+  kut(.04, 1.62 - F, 2 * Z, koyu, 1.8, (F + 1.62) / 2, 0); kut(.5, .03, 2 * Z, parlak, 1.56, 1.6, 0);
+  const on = new T.Mesh(new T.PlaneGeometry(2 * Z, .95), cam); on.position.set(1.52, 2.0, 0); on.rotation.set(0, -Math.PI / 2, 0); on.rotateX(-.58); oda.add(on);
+  kut(1.15 - X1, .03, 2 * Z, tavan, (X1 + 1.15) / 2, TV, 0);
+  // kıç bölme: alt kısım dolu, üstü cam, ortada açık sürgülü kapı; dışı beyaz
+  const arka = [ceviz, M.white, krem, krem, krem, krem];
+  for (const sd of [1, -1]) {
+   kut(.06, KD - F, Z - .45, arka, X1, (F + KD) / 2, sd * (Z + .45) / 2);
+   kut(.03, KY - KD, Z - .45, cam, X1, (KD + KY) / 2, sd * (Z + .45) / 2);
+  }
+  kut(.06, TV - KY, 2 * Z, arka, X1, (KY + TV) / 2, 0); kut(.06, KD - F, .9, arka, X1, (F + KD) / 2, 0);
+  [-1.27, -.45, .45, 1.27].forEach(z => kut(.07, KY - KD, .035, krom, X1, (KD + KY) / 2, z)); kut(.07, .035, 2 * Z, krom, X1, KY, 0); kut(.07, .035, 2 * Z, krom, X1, KD, 0);
+  kut(.025, KY - KD - .04, .86, cam, X1 + .05, (KD + KY) / 2, .87); // kapı kanadı sancak camın önüne sürülmüş
+  // kokpitten salona inen basamaklar
+  [[1.07, -3.6], [.88, -3.4], [.69, -3.2]].forEach(([y, x]) => { kut(.2, y - F, .86, ceviz, x, (y + F) / 2, 0); kut(.21, .025, .87, tik, x, y, 0); });
+  // tavan spotları ve salon ışıkları
+  [[-2.6, -.6], [-2.6, .6], [-1.4, -.6], [-1.4, .6], [-.2, -.6], [-.2, .6], [.8, 0]].forEach(([x, z]) => { ekleO(new T.CylinderGeometry(.055, .055, .012, 16), krem, x, TV - .012, z); ekleO(new T.CylinderGeometry(.04, .04, .01, 16), salonM, x, TV - .02, z); });
+  const salonL = [[-2.3, 0], [-.3, -.3], [.9, .3]].map(([x, z]) => { const l = new T.PointLight(0xffd2a0, 0, 6, 2); l.position.set(x, TV - .15, z); oda.add(l); return l; });
+  const alt = new T.PointLight(0xdfe9ff, 1.4, 5, 2); alt.position.set(-2.5, .2, 0); oda.add(alt);
+  // mutfak (iskele kıç): dolap, tezgâh, evye, batarya, ocak
+  const mz = -Z + .3;
+  kut(1.4, .86, .55, [ceviz, ceviz, ceviz, ceviz, dolap, ceviz], -3.0, F + .43, mz);
+  yum(1.44, .04, .6, .012, tezgah, -3.0, F + .885, mz);
+  kut(.42, .012, .32, celik, -3.3, F + .902, mz + .02);
+  oda.add(tup([[-3.3, F + .9, mz - .2], [-3.3, F + 1.14, mz - .2], [-3.3, F + 1.18, mz - .12], [-3.3, F + 1.1, mz - .04]], .012, krom));
+  ekleO(new T.PlaneGeometry(.46, .36), new T.MeshPhysicalMaterial({ map: yaziTex(256, 200, ocakCiz), roughness: .1, clearcoat: 1 }), -2.65, F + .908, mz).rotation.x = -Math.PI / 2;
+  [-3.45, -3.0, -2.55].forEach(x => kut(.16, .014, .02, krom, x, F + .74, mz + .285));
+  golge(1.8, .85, -3.0, mz + .05);
+  // koltuk (iskele baş): kaide, ayrık minderler, yastıklar; L köşe
+  const kz = -Z + .33;
+  kut(2.4, .28, .62, ceviz, -.2, F + .14, kz); kut(.62, .28, .62, ceviz, -1.09, F + .14, -.36);
+  [-.99, -.2, .59].forEach(x => { yum(.77, .13, .57, .04, kumas, x, F + .345, kz + .02); yum(.76, .42, .14, .05, kumas, x, F + .63, -Z + .11).rotation.x = -.12; });
+  yum(.6, .13, .6, .04, kumas, -1.09, F + .345, -.36);
+  yum(.36, .32, .1, .04, new T.MeshStandardMaterial({ color: 0xd9643a, roughness: .9 }), .78, F + .58, -Z + .26).rotation.set(-.25, -.35, .08);
+  yum(.34, .3, .1, .04, new T.MeshStandardMaterial({ color: 0x23405a, roughness: .9 }), -.75, F + .57, -Z + .26).rotation.set(-.25, .3, -.06);
+  golge(2.9, 1.0, -.2, -.97); golge(1.0, 1.0, -1.09, -.36);
+  // masa: cilalı ceviz, krom ayak
+  yum(1.3, .035, .6, .012, cevizP, -.1, F + .7, -.32);
+  ekleO(new T.CylinderGeometry(.04, .04, .66, 16), krom, -.1, F + .35, -.32); ekleO(new T.CylinderGeometry(.22, .24, .02, 24), krom, -.1, F + .02, -.32);
+  golge(1.5, .85, -.1, -.32);
+  // dümen yeri (sancak baş): konsol, direksiyon, koltuk, kollar, pusula, tekne ekranı
+  yum(.56, .45, 1.1, .03, koyu, 1.5, F + .225, .7);
+  const dm = new T.Group(); dm.position.set(1.12, F + .55, .75); dm.rotation.set(0, Math.PI / 2, 0); dm.rotateX(.4); oda.add(dm);
+  dm.add(new T.Mesh(new T.TorusGeometry(.19, .019, 10, 40), parlak));
+  for (let a = 0; a < 3; a++) { const s = new T.Mesh(new T.BoxGeometry(.19, .014, .012), krom); s.position.set(Math.cos(a * 2.094) * .095, Math.sin(a * 2.094) * .095, 0); s.rotation.z = a * 2.094; dm.add(s); }
+  const hub = new T.Mesh(new T.CylinderGeometry(.035, .035, .04, 16), krom); hub.rotation.x = Math.PI / 2; dm.add(hub);
+  ekleO(new T.CylinderGeometry(.05, .06, .45, 12), krom, .35, F + .225, .7);
+  yum(.5, .12, .52, .05, kumas, .35, F + .5, .7); yum(.12, .48, .52, .05, kumas, .1, F + .8, .7).rotation.z = .1;
+  [1.05, 1.12].forEach(z => { const k = ekleO(new T.CylinderGeometry(.01, .01, .16, 8), krom, 1.4, F + .52, z); k.rotation.z = -.5; ekleO(new T.SphereGeometry(.022, 10, 8), parlak, 1.36, F + .59, z); });
+  ekleO(new T.SphereGeometry(.05, 16, 10, 0, 6.3, 0, 1.6), new T.MeshPhysicalMaterial({ color: 0x223, roughness: .05, transparent: true, opacity: .7 }), 1.45, F + .45, .75);
+  const ekrT = yaziTex(512, 338, ekranCiz);
+  const ekr = new T.Mesh(new T.PlaneGeometry(.44, .29), new T.MeshBasicMaterial({ map: ekrT }));
+  ekr.position.set(1.27, F + .62, .3); ekr.rotation.set(0, -Math.PI / 2, 0); ekr.rotateX(-.35); oda.add(ekr);
+  kut(.03, .31, .46, koyu, 1.29, F + .62, .3).rotation.z = -.35;
+  golge(1.2, 1.5, 1.4, .7); golge(.8, .8, .35, .7);
+  // elektrik panosu (sancak kıç duvarı), kutu yanında
+  kut(.7, .58, .03, cevizP, -3.0, 1.4, Z - .015);
+  const pano = new T.Mesh(new T.PlaneGeometry(.62, .5), new T.MeshStandardMaterial({ map: yaziTex(372, 300, panoCiz), roughness: .5 })); pano.position.set(-3.0, 1.4, Z - .032); pano.rotation.y = Math.PI; oda.add(pano);
+  kutu.rotation.y = Math.PI; kutu.position.set(-2.4, 1.4, Z - .06);
+  // kokpit ışıkları (flybridge çıkıntısının altında)
+  [[-4.3, .55], [-4.3, -.55], [-4.95, 0]].forEach(([x, z]) => { ekleO(new T.CylinderGeometry(.05, .05, .012, 16), krom, x, 2.352, z); ekleO(new T.CylinderGeometry(.038, .038, .01, 16), kokM, x, 2.344, z); });
+  const kokL = new T.PointLight(0xffd2a0, 0, 6, 1.6); kokL.position.set(-4.8, 2.1, 0); oda.add(kokL);
+  // güverte ışıkları: flybridge önünde projektör, yan güvertede bordür ışıkları
+  ekleO(new T.BoxGeometry(.08, .1, .22), celik, .36, 2.5, 0); ekleO(new T.PlaneGeometry(.18, .07), gM, .405, 2.5, 0).rotation.y = Math.PI / 2;
+  const gS = new T.SpotLight(0xeef4ff, 0, 14, .65, .5, 1.4); gS.position.set(.45, 2.5, 0); gS.target.position.set(4.6, 1.5, 0); oda.add(gS, gS.target);
+  for (const sd of [1, -1]) [-3, -1.5, 0, 1.5].forEach(x => ekleO(new T.SphereGeometry(.04, 10, 8), gM, x, 1.36, sd * 1.585));
+  const gL = new T.PointLight(0xeef4ff, 0, 7, 1.6); gL.position.set(4.2, 2.6, 0); oda.add(gL); // baş güverteyi yukarıdan yıkayan ışık
+  const parla = (m, v) => m.color.setRGB(.16 + .84 * v, .15 + .74 * v, .13 + .6 * v);
+  isiklar = o => {
+   salonL.forEach(l => l.intensity = 1.0 * o.salon); parla(salonM, o.salon);
+   kokL.intensity = 5 * o.kokpit; parla(kokM, o.kokpit);
+   gS.intensity = 10 * o.guverte; gL.intensity = 2.2 * o.guverte; parla(gM, o.guverte);
+  };
+  ekranYenile = () => { ekranCiz(ekrT.image.getContext('2d'), 512, 338); ekrT.needsUpdate = true; };
+  spot.ekran = ekr; spot.isik = salonL[1];
+ }
+
+ let sOn = false;
+ const solanlar = [M.hull, M.white, M.deck, M.glass];
+ function solma(e) {
+  const on = e > .001;
+  if (on !== sOn) { sOn = on; solanlar.forEach(m => { m.transparent = on; m.depthWrite = !on; m.needsUpdate = true; }); }
+  solanlar.forEach(m => m.opacity = 1 - .8 * e); ic.visible = e > .02;
+ }
+ function xray(on, op = .2, govdeYalniz = false) {
+  ic.visible = on;
+  (govdeYalniz ? [M.hull] : [M.hull, M.white, M.deck, M.glass]).forEach(m => { m.transparent = on; m.opacity = on ? op : 1; m.depthWrite = !on; m.needsUpdate = true; });
+ }
+ function durum(s, t) {
+  const sink = s.sink || 0, mv = s.moved || 0, dr = s.drift || 0, koyda = !!s.koy;
+  marina.forEach(o => o.visible = !koyda); komsu.forEach((g, i) => g.visible = !koyda || i > 5);
+  koy.visible = koyda; zincir.visible = koyda; halka.visible = koyda && !!s.ring; iz.visible = koyda && dr > .4;
+  pl.intensity = koyda ? 0 : 1.4; pl2.intensity = koyda ? 0 : 1.6; yag.visible = sink > .3; yag.material.opacity = Math.min(1, sink * 1.4);
+  // batma: tekne kıçtan oturur, hafif yatar; kokpit su altında kalır. sürüklenme: tekne ekranın soluna, koyun açığına gider
+  boat.position.set(mv * .2 - dr * 7.5, -sink * .85 + .03 * Math.sin(t * 1.3), mv * 1.9 + dr * 9);
+  boat.rotation.set(.012 * Math.sin(t * .9) + sink * .07, mv * .45 + dr * .6, sink * .16 + .006 * Math.sin(t * 1.1));
+  boat.updateMatrixWorld(true); halatlar.forEach(m => { m.visible = !koyda; ipGer(m); });
+  const h = -.66 + (s.water ?? .06) * 1.1; bilge.visible = sink < .3; halkalar.visible = sink > .3; halkalar.children.forEach((r, i) => { const k = ((t * .25 + i / 3) % 1); r.scale.setScalar(1 + k * 2.2); r.material.opacity = .32 * (1 - k); });
+  if (Math.abs(h - lastH) > .004) { bilge.geometry.dispose(); bilge.geometry = sintineGeo(h); lastH = h; }
+  const b = s.bat ?? 1; batM.color.setRGB(1 - b * .7, .3 + b * .52, .24 + b * .4); batM.emissive.copy(batM.color);
+  M.glass.emissiveIntensity = s.lights ?? .035; salon.intensity = Math.min(.5, s.lights ?? 0) * 7;
+  led.material.color.set(s.shore === false ? 0x3a1a14 : 0x3dba6e);
+  kablo.visible = s.shore !== false && !koyda;
+  halatlar[0].visible = !koyda && s.line !== false;
+  pompa.material.emissiveIntensity = s.pump ? 1.8 : .3;
+ }
+ return { sc, komsu, xray, solma, durum, spot, kutuM, isiklar: o => isiklar(o), ekranYenile: () => ekranYenile(), disGizle: v => dis.forEach(m => m.visible = !v) };
+}
+
+/* ---------- dalgalar (paylaşılan su) ---------- */
+let lastWave = -1;
+function dalga(t) {
+ if (t - lastWave < .033) return; lastWave = t;
+ const a = G.water.attributes.position;
+ for (let i = 0; i < a.count; i++) { const x = WBASE[i * 3], z = WBASE[i * 3 + 2]; a.array[i * 3 + 1] = .05 * Math.sin(x * .45 + t * 1.1) + .035 * Math.sin(z * .6 - t * .8 + x * .2) + .02 * Math.sin((x + z) * 1.3 + t * 2.1); }
+ a.needsUpdate = true; G.water.computeVertexNormals();
+}
+function rend(cv) {
+ const r = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+ r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+ return r;
+}
+function boyut(r, cam, el) {
+ const w = el.clientWidth, h = el.clientHeight, pr = r.getPixelRatio();
+ if (r.domElement.width !== Math.round(w * pr) || r.domElement.height !== Math.round(h * pr)) r.setSize(w, h, false);
+ cam.aspect = w / h; cam.updateProjectionMatrix(); return [w, h];
+}
+const vis = new Map();
+const io = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { rootMargin: '100px' });
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- hero: dışarıdan döndür, kapıdan salona gir ---------- */
+const hc = $('hc'), hr = rend(hc), H = dunya(hr, true), hcam = new T.PerspectiveCamera(36, 1, .05, 800);
+io.observe(hc); $('hl').remove();
+const V = a => new T.Vector3(...a);
+let th = .16, ph = .17, dragH = null, mod = 'dis', anim = null, yaw = 0, pit = 0;
+const camP = new T.Vector3(), camT = new T.Vector3(), icT = new T.Vector3(), tmp = new T.Vector3();
+const IC = { gir: [[-3.35, 1.8, 0], [1.6, 1.35, 0]], ekran: [[.15, 1.5, .45], [1.27, 1.12, .3]], kutu: [[-2.5, 1.55, -.3], [-2.7, 1.4, 1.3]], aku: [[-2.3, 1.55, .95], [-2.6, -.05, .35]], pompa: [[-1.9, 1.55, .9], [-2.0, -.5, 0]], isik: [[-3.2, 1.45, -.35], [.6, 1.75, .25]], konum: [[.15, 1.5, .45], [1.27, 1.12, .3]],
+ l_salon: [[-3.25, 1.68, .55], [.8, 1.2, -.55]], l_kokpit: [[-2.2, 1.62, .1], [-5.8, 1.3, 0]], l_guverte: [[.05, 1.92, -.2], [5, 1.4, 0]] };
+const ease = x => x * x * (3 - 2 * x);
+function disPoz(p, t) {
+ const dar = hc.clientWidth < 760, r = dar ? 25 : 18.5, off = dar ? 0 : 4.2;
+ p.set(Math.cos(th) * r * Math.cos(ph), 1.4 + Math.sin(ph) * r, Math.sin(th) * r * Math.cos(ph));
+ t.set(-Math.sin(th) * off, 1.5, Math.cos(th) * off);
+}
+function git(yol, hedef, sure, son) { anim = { egri: new T.CatmullRomCurve3([camP.clone(), ...yol.map(V)]), t0: camT.clone(), t1: hedef.isVector3 ? hedef.clone() : V(hedef), k: 0, sure: azHareket.matches ? .01 : sure, son }; yaw = pit = 0; HSP.forEach(([, b]) => b.style.display = 'none'); }
+hc.addEventListener('pointerdown', e => { thHedef = null; dragH = [e.clientX, e.clientY, th, ph, yaw, pit]; $('hh').style.opacity = 0; });
+addEventListener('pointermove', e => { if (!dragH) return; const dx = e.clientX - dragH[0], dy = e.clientY - dragH[1];
+ if (mod === 'ic') { yaw = dragH[4] - dx * .005; pit = Math.min(.9, Math.max(-1.2, dragH[5] - dy * .004)); }
+ else { th = dragH[2] + dx * .006; ph = Math.min(.9, Math.max(.08, dragH[3] + dy * .004)); } });
+addEventListener('pointerup', () => dragH = null);
+const HSP = Object.keys(SPOTS).map(k => { const b = document.createElement('button'); b.className = 'hs'; b.innerHTML = `<i></i><span>${SPOTS[k][0]}</span>`; b.setAttribute('aria-pressed', 'false'); b.onclick = () => sec(k); $('hv').appendChild(b); return [k, b]; });
+const GORUNEN = { dis: ['gps'], ic: ['ekran', 'kutu', 'aku', 'pompa', 'isik'] };
+$('tur').innerHTML = [...GORUNEN.ic, 'konum'].map(k => `<button data-k="${k}" aria-pressed="false">${SPOTS[k][0]}</button>`).join('');
+$('tur').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sec(b.dataset.k); });
+let secili = null, bekle = null, ekranKirli = true, girIsik = false;
+const LS = { salon: 0, kokpit: 0, guverte: 0 };
+function bildir(msg, baslik, aksiyon) {
+ const d = document.createElement('div'); d.className = 'toast';
+ d.innerHTML = `<b><span>${baslik}</span><span>şimdi</span></b>`; d.appendChild(document.createTextNode(msg));
+ if (aksiyon) { const b = document.createElement('button'); b.textContent = aksiyon[0]; b.onclick = () => { aksiyon[1](); d.remove(); }; d.appendChild(b); }
+ $('ht').prepend(d); while ($('ht').children.length > 2) $('ht').lastChild.remove();
+ setTimeout(() => d.remove(), aksiyon ? 10000 : 6500);
+}
+function durumYaz() {
+ $('nV').textContent = voltaj(); $('nA').textContent = DS.kara ? 'Akü · şarjda' : 'Akü';
+ $('nK').textContent = disarida() ? 'Uzaklaşıyor' : 'Yerinde'; $('nK').style.color = disarida() ? 'var(--acc)' : '';
+ document.querySelectorAll('#pn [data-l]').forEach(b => b.setAttribute('aria-pressed', !!DS[b.dataset.l]));
+ $('ks').setAttribute('aria-pressed', !DS.kara); $('ks').textContent = DS.kara ? 'Kara elektriği kesilsin (dene)' : 'Kara elektriğini geri bağla';
+ ekranKirli = true;
+}
+// ışığı aç/kapat; içerideysek kamera o ışığa döner
+const DIS_ACI = { salon: 1.25, kokpit: 2.55, guverte: .25, kara: 4.35 };
+let thHedef = null;
+function disBak(k) { if (mod !== 'dis' || azHareket.matches) return; const a = DIS_ACI[k], n = Math.round((th - a) / 6.283); thHedef = a + n * 6.283; }
+function panelYaz() { $('pn').hidden = mod !== 'ic' && mod !== 'dis'; $('pnb').textContent = mod === 'ic' ? 'Tekne ekranından dene' : 'Telefondan dene'; }
+function isik(k, v, bak) {
+ DS[k] = v ? 1 : 0; durumYaz(); if (bak) disBak(k);
+ if (bak && (mod === 'ic' || mod === 'gir')) { sec(null); if (anim) bekle = 'l_' + k; else git([IC['l_' + k][0]], IC['l_' + k][1], 1.4, 'ic'); }
+}
+$('pn').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) isik(b.dataset.l, !DS[b.dataset.l], true); });
+$('ks').onclick = () => {
+ DS.kara = DS.kara ? 0 : 1; durumYaz(); disBak('kara');
+ if (!DS.kara) bildir('Kara elektriği yok, akü şarj olmuyor. Ekranda ve uygulamada akü artık "şarjda" görünmez; akü düşerse telefonuna bildirim gelir.', mod === 'ic' ? 'Tekne ekranı' : 'Pruvatek uygulaması');
+};
+$('kd').onclick = () => { DS.kayH = DS.kayH ? 0 : 1; $('kd').textContent = DS.kayH ? 'Tekneyi yerine bağla' : 'Tekne yerinden oynasın (dene)'; };
+function haritaYenile() { const c = $('hk'), g = c.getContext('2d'); haritaCiz(g, 0, 0, c.width, c.height, DS.kay); }
+function gir() {
+ if (anim || mod === 'ic') return; mod = 'gir'; thHedef = null; panelYaz();
+ git([[4, 7, 7], [-12.5, 3.6, .3], [-8, 2.5, 0], [-5.4, 2.0, 0], [-3.95, 1.85, .1], IC.gir[0]], IC.gir[1], 5, 'ic');
+ $('xr').textContent = 'Dışarı çık'; $('xr').setAttribute('aria-pressed', 'true'); $('hh').textContent = 'Sürükle: etrafına bak'; $('hh').style.opacity = 1;
+}
+function cik() {
+ if (anim || mod !== 'ic') return; sec(null); mod = 'cik'; panelYaz();
+ const p = new T.Vector3(), t = new T.Vector3(); disPoz(p, t);
+ git([[-3.9, 1.95, 0], [-6, 2.2, 0], [-12, 3.8, 0], [2, 7, 8], p.toArray()], t, 4, 'dis');
+ $('xr').textContent = 'Teknenin içine gir'; $('xr').setAttribute('aria-pressed', 'false'); $('hh').textContent = 'Sürükle: tekneyi döndür';
+}
+function sec(k) {
+ secili = k; HSP.forEach(([x, b]) => b.setAttribute('aria-pressed', x === k)); document.querySelectorAll('#tur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); $('info').classList.toggle('on', !!k);
+$('tur').hidden = mod !== 'ic';
+ $('ik').hidden = k !== 'konum'; DS.sayfa = k === 'konum' ? 'konum' : 'ana'; ekranKirli = true;
+ if (!k) return; $('it').textContent = SPOTS[k][0]; $('ip').textContent = SPOTS[k][1];
+ if (IC[k] && (mod === 'ic' || mod === 'gir')) { if (anim) bekle = k; else git([IC[k][0]], IC[k][1], 1.6, 'ic'); }
+}
+$('ix').onclick = () => sec(null);
+$('xr').textContent = 'Teknenin içine gir';
+$('xr').onclick = () => mod === 'dis' ? gir() : cik();
+disPoz(camP, camT); durumYaz();
+const v3 = new T.Vector3();
+
+/* ---------- karşılaştırma ---------- */
+const cc = $('cc'), cr = rend(cc), C = dunya(cr), ccam = new T.PerspectiveCamera(27, 1, .1, 800);
+io.observe(cc); $('cl').remove(); C.xray(true, .42, true);
+cr.setScissorTest(true);
+const VARS = { sink: 0, moved: 0, drift: 0, water: .06, bat: 1, lights: 0 }, cA = { ...VARS }, cB = { ...VARS };
+
+const clock = new T.Clock(); let el = 0;
+function kare() {
+ requestAnimationFrame(kare);
+ const dt = Math.min(.05, clock.getDelta()); el += dt;
+ const hOn = vis.get(hc), cOn = vis.get(cc);
+ if (!hOn && !cOn) return;
+ dalga(el);
+ for (const w of [H, C]) w.komsu.forEach(g => { g.position.y = .03 * Math.sin(el * 1.2 + g.userData.ph); g.rotation.x = .015 * Math.sin(el * .8 + g.userData.ph * 2); });
+ if (hOn) {
+  const [w, h] = boyut(hr, hcam, hc);
+  if (anim) {
+   anim.k = Math.min(1, anim.k + dt / anim.sure); const e = ease(anim.k);
+   anim.egri.getPoint(e, camP); camT.lerpVectors(anim.t0, anim.t1, e);
+   if (mod === 'gir' && anim.k > .82 && !girIsik) { girIsik = true; if (!DS.salon) isik('salon', 1); }
+   if (anim.k >= 1) {
+    const onceki = mod; mod = anim.son; icT.copy(anim.t1); anim = null; $('tur').hidden = mod !== 'ic'; panelYaz();
+    if (onceki === 'cik') { girIsik = false; const acik = Object.keys(ISIK_AD).filter(k => DS[k]); if (acik.length) bildir(`Açık kalan: ${acik.map(k => ISIK_AD[k]).join(', ')}. Teknede kimse yokken bunu uygulamadan görür, oradan söndürürsün.`, 'Pruvatek uygulaması', ['Uygulamadan söndür', () => acik.forEach(k => isik(k, 0))]); } if (bekle && mod === 'ic') { const k = bekle; bekle = null; git([IC[k][0]], IC[k][1], 1.6, 'ic'); } }
+  } else if (mod === 'dis') {
+   if (thHedef !== null) { th += (thHedef - th) * Math.min(1, dt * 1.8); if (Math.abs(thHedef - th) < .01) thHedef = null; }
+   else if (!dragH && !azHareket.matches) th += dt * .035;
+   disPoz(camP, camT);
+  } else {
+   tmp.subVectors(icT, camP); const d = tmp.length(), a0 = Math.atan2(tmp.z, tmp.x) + yaw, p0 = Math.min(1.45, Math.max(-1.45, Math.asin(tmp.y / d) + pit));
+   camT.set(camP.x + Math.cos(a0) * Math.cos(p0) * d, camP.y + Math.sin(p0) * d, camP.z + Math.sin(a0) * Math.cos(p0) * d);
+  }
+  hcam.position.copy(camP); hcam.lookAt(camT);
+  const iceride = camP.x > -4.6 && camP.x < 2.4 && Math.abs(camP.z) < 1.9 && camP.y < 2.7;
+  const kamarada = camP.x > -4.15 && camP.x < 2.3 && Math.abs(camP.z) < 1.4 && camP.y < 2.4 && camP.y > .3;
+  hcam.fov += ((iceride ? 64 : 36) - hcam.fov) * Math.min(1, dt * 2.5); hcam.updateProjectionMatrix();
+  H.disGizle(kamarada);
+  for (const k in LS) LS[k] += (DS[k] - LS[k]) * Math.min(1, dt * 7);
+  const kay0 = DS.kay; DS.kay += Math.sign(DS.kayH - DS.kay) * Math.min(Math.abs(DS.kayH - DS.kay), dt * .45);
+  if (DS.kay !== kay0) { if (kay0 <= .5 && DS.kay > .5) bildir('Konum alarmı: tekne bağlandığı yerden uzaklaşıyor.', 'Pruvatek · Deniz Yıldızı'); durumYaz(); }
+  if (ekranKirli) { ekranKirli = false; H.ekranYenile(); if (!$('ik').hidden) haritaYenile(); }
+  H.isiklar(LS);
+  H.durum({ shore: !!DS.kara, bat: .95, water: .06, lights: .02 + 1.3 * LS.salon }, el);
+  H.kutuM.emissiveIntensity = .6 + .5 * Math.sin(el * 4);
+  hr.render(H.sc, hcam);
+  const liste = anim ? [] : GORUNEN[mod] || [];
+  HSP.forEach(([k, b]) => {
+   if (!liste.includes(k)) { b.style.display = 'none'; return; }
+   H.spot[k].getWorldPosition(v3); v3.project(hcam);
+   const g = v3.z < 1 && Math.abs(v3.x) < .96 && Math.abs(v3.y) < .92;
+   b.style.display = g ? '' : 'none'; b.style.transform = `translate(${(v3.x + 1) / 2 * w - 11}px,${(1 - v3.y) / 2 * h - 22}px)`;
+  });
+ }
+ if (cOn) {
+  const [w, h] = boyut(cr, ccam, cc), dar = w < 640;
+  for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) for (const k of ['sink', 'moved', 'drift', 'water', 'bat', 'lights']) { const v = h2[k] ?? VARS[k]; d[k] = azHareket.matches ? v : d[k] + (v - d[k]) * Math.min(1, dt * 2.5); }
+  for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) { d.shore = h2.shore; d.line = h2.line; d.koy = h2.koy; d.ring = h2.ring; }
+  ccam.position.set(dar ? 22 : 17, dar ? 26 : 20, dar ? 16 : 12); ccam.lookAt(-1.2, 0, .8);
+  const sx = Math.round(split * w);
+  cr.setViewport(0, 0, w, h);
+  cr.setScissor(0, 0, sx, h); C.durum(cA, el); cr.render(C.sc, ccam);
+  cr.setScissor(sx, 0, w - sx, h); C.durum(cB, el); cr.render(C.sc, ccam);
+ }
+}
+kare();
+})();
+</script>
 </body>
 </html>
