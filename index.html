@@ -116,8 +116,13 @@ section{padding:84px 0}
 .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
 .lead p{color:var(--mut);font-size:17px}
 @media(max-width:860px){.lead{grid-template-columns:1fr;gap:14px}}
-.sc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.sc button{border:1px solid var(--line);background:rgba(234,242,241,.06);border-radius:12px;padding:10px 14px;min-height:46px;text-align:left}
+.gezi{position:relative;height:340vh}.yapis{position:sticky;top:60px;padding-top:10px}
+.yapis .stage{height:min(54vh,600px);min-height:330px}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sc button{border:1px solid var(--line);background:rgba(234,242,241,.06);border-radius:12px;padding:8px 12px;min-height:46px;text-align:left;transition:background .25s,color .25s}
+.sc button small{display:block;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.sc button i{display:block;height:3px;margin-top:7px;border-radius:2px;background:rgba(234,242,241,.14);overflow:hidden}.sc button s{display:block;height:100%;width:0;background:var(--acc)}
+.sc button[aria-pressed=true] small{color:#5D6D84}.sc button[aria-pressed=true] i{background:rgba(14,31,56,.15)}.sc button[aria-pressed=true] s{background:#0E1F38}
 .sc button b{display:block;font-size:15px}
 .sc button span{font-size:13px;color:var(--mut)}
 .sc button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
@@ -160,7 +165,7 @@ section{padding:84px 0}
 .log li.n{opacity:1;font-size:14px}.log li.n:before{display:none}
 .log time{font-variant-numeric:tabular-nums;font-weight:600;margin-right:8px;color:var(--ink)}
 .note{margin-top:18px;font-size:14px;color:var(--mut)}
-@media(max-width:600px){.out{grid-template-columns:1fr}.toasts{width:56%}}
+@media(max-width:600px){.out{gap:12px;margin-top:10px}.out h3{font-size:15px;margin-bottom:4px}.out p{font-size:13px;line-height:1.4}.toasts{width:56%}.sc button span{display:none}.res{font-size:12px;padding:6px 10px;bottom:10px}.res.a,.tag.a,.aku.a{left:10px}.res.b,.tag.v,.aku.b{right:10px}.tag{font-size:13px;padding:6px 10px}.sc button b{font-size:13px}.yapis .stage{height:48vh;min-height:300px}}
 
 /* light band */
 .lt{background:var(--dalgaA),linear-gradient(170deg,#F6F3EC,#F3F2EE 55%,#EEF1F6);color:var(--bandInk)}
@@ -235,7 +240,9 @@ footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);tex
 </div></div>
 
 <section id="gece"><div class="w">
- <div class="lead"><h2>Aynı gece, aynı tekne. Tek fark Pruvatek.</h2><p>Bir olay seç ve ertesi sabahı iki teknede gör. Soldakinde kimse haber almadı; sağdakinin sahibi ilk dakikada haberdar oldu. Ortadaki çizgiyi sürükleyerek karşılaştır.</p></div>
+ <div class="lead"><h2>Aynı gece, aynı tekne. Tek fark Pruvatek.</h2><p>Aşağı kaydırdıkça gece ilerler: üç olay, iki tekne. Soldakinde kimse haber almadı; sağdakinin sahibi ilk dakikada haberdar oldu. Ortadaki çizgiyi sürükleyerek karşılaştır.</p></div>
+</div>
+<div class="gezi" id="gz"><div class="yapis"><div class="w">
  <div class="sc" id="sc"></div>
  <div class="stage" id="st">
   <canvas id="cc" aria-label="Aynı teknenin iki ayrı gecesi yan yana"></canvas>
@@ -247,6 +254,8 @@ footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);tex
   <div class="div" id="dv" role="slider" tabindex="0" aria-label="Karşılaştırma çizgisi" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50"><i>‹›</i></div>
  </div>
  <div class="out"><div><h3 id="oa"></h3><p id="pa"></p></div><div><h3 id="ob"></h3><p id="pb"></p></div></div>
+</div></div></div>
+<div class="w">
  <p class="note">Örnek senaryolar. Telefona bildirim gitmesi için teknede internet (modem) olmalı. İnternet yoksa uyarı tekne ekranında görünür ve kutu yine kendi önlemini alır.</p>
 </div></section>
 
@@ -289,41 +298,67 @@ $('roles').innerHTML = ROLES.map(([r, xs]) => `<div class="role"><b>${r}</b><div
 // Her senaryo: ertesi sabah iki teknenin durumu, sonuç metinleri ve sağdaki teknenin sahibine gelen bildirim
 const SC = [
  { ad: 'Su alıyor', alt: 'Kara elektriği kesik, salmastra sızdırıyor',
-   A: { shore: false, bat: 0, water: 1, sink: 1 }, B: { shore: true, bat: 1, water: .06 },
+   A: { shore: false }, B: { shore: false },
+   oyna(u) { const a = this.A, b = this.B; a.water = .06 + .94 * Math.min(1, u * 1.4); a.sink = Math.max(0, (u - .55) / .45); a.bat = 1 - u; a.pump = u < .6;
+    b.water = u < .3 ? .06 + u * .7 : Math.max(.06, .27 - (u - .3) * 1.1); b.shore = u >= .45; b.bat = 1; b.pump = u < .5;
+    $('ra').textContent = u < .55 ? 'Su yükseliyor' : this.ka; $('rb').textContent = u < .3 ? 'Pompa sık çalışıyor' : this.kb; return u >= .3; },
    ka: 'Makine dairesi su dolu', kb: 'Sintine kuru', saat: '23:18',
    bildirim: 'Sintine pompası her zamankinden sık çalışıyor. Teknede su olabilir.',
    oa: 'Sabah tekne kıçtan oturmuş.', pa: 'Gece kara elektriği kesildi, pompa aküyle çalıştı. Akü bitince pompa durdu; sızan su makine dairesini doldurdu. Kimse bilmiyordu.',
    ob: 'Sabah sintine kuru.', pb: 'Pompa her zamankinden sık çalışmaya başlayınca telefonuna bildirim geldi. Marinayı aradın, görevli kara elektriğini yeniden bağladı. Sızıntı için usta çağrıldı.' },
  { ad: 'Işıklar açık kaldı', alt: 'Hafta sonu, kara elektriği yok',
    A: { shore: false, bat: 1, lights: 1 }, B: { shore: false, bat: 1, lights: 1 }, aku: true,
+   oyna(u) { const vA = 12.7 - u * 2.2, vB = 12.7 - Math.min(u, ALARM) * 1.45;
+    this.A.bat = (vA - 10.5) / 2.2; this.B.bat = (vB - 10.5) / 2.2;
+    this.A.lights = vA > 11.1 ? 1 : vA > 10.75 ? (Math.sin(performance.now() / 27) > .2 ? .7 : .05) : 0; this.B.lights = u < ALARM ? 1 : 0;
+    $('ra').textContent = u < 1 ? 'Akü boşalıyor' : this.ka; $('rb').textContent = u < ALARM ? 'Akü boşalıyor' : u < 1 ? 'Işıklar söndürüldü' : this.kb;
+    [['aa', vA], ['ab', vB]].forEach(([id, v]) => { const e = $(id), f = Math.max(0, (v - 10.5) / 2.2);
+     e.children[0].textContent = saatYaz(u); e.children[1].firstChild.style.width = f * 100 + '%';
+     e.children[1].firstChild.style.background = v < 11.8 ? 'var(--warn)' : 'var(--ok)'; e.children[2].textContent = v.toFixed(1).replace('.', ',') + ' V'; });
+    return u >= ALARM; },
    ka: 'Akü bitti', kb: 'Akü korundu', saat: 'Cmt 02:10',
    bildirim: 'Akü düşük. Açık devreler: salon ışığı, kokpit ışığı.',
    oa: 'Pazartesi motor çalışmıyor.', pa: 'Cuma akşamı salon ışıkları açık kaldı. Işıklar bütün gece aküyü çekti; akü tamamen bitti ve derin deşarjdan zarar gördü.',
    ob: 'Pazartesi motor ilk denemede çalışıyor.', pb: 'Akü düşünce telefonuna bildirim geldi, ışıkları uygulamadan söndürdün. Sen görmesen bile akü 11,8 V altında kalınca kutu kendi yaktığı ışıkları söndürür.' },
  { ad: 'Çapa taradı', alt: 'Koyda demirli, gece rüzgâr döndü',
-   A: { koy: true, shore: false, bat: 1, drift: 1 }, B: { koy: true, ring: true, shore: false, bat: 1, drift: 0 },
-   ka: 'Tekne sürüklenip gitti', kb: 'Tekne demirlediği yerde', saat: '03:12',
+   A: { koy: true, shore: false, bat: 1, drift: 0 }, B: { koy: true, ring: true, shore: false, bat: 1, drift: 0 },
+   oyna(u) { this.A.drift = u; this.B.drift = u < .25 ? u * .4 : Math.max(0, .1 - (u - .25) * .4);
+    $('ra').textContent = u < .8 ? 'Tekne sürükleniyor' : this.ka; $('rb').textContent = u < .25 ? 'Tekne kıpırdadı' : this.kb; return u >= .25; },
+   ka: 'Tekne kayalara oturdu', kb: 'Tekne demirlediği yerde', saat: '03:12',
    bildirim: 'Konum alarmı: tekne demirlediği yerden uzaklaşıyor.',
-   oa: 'Sabah tekne koyun açığında.', pa: 'Gece rüzgâr döndü, çapa tutmadı. Tekne yavaş yavaş sürüklendi, çapa zinciri dipte iz bırakarak arkasından geldi. Kimse fark etmedi.',
-   ob: 'Tekne demirlediği yerde.', pb: 'Tekne çizilen çemberin dışına çıkar çıkmaz telefonunda konum alarmı çaldı. Uyandın, motoru çalıştırıp yeniden demirledin.' }
+   oa: 'Sabah tekne kayalıkta.', pa: 'Gece rüzgâr döndü, çapa tutmadı. Tekne sürüklendi ve koyun kayalık kıyısına oturdu; gövde ve pervane zarar gördü. Kimse fark etmedi.',
+   ob: 'Tekne demirlediği yerde.', pb: 'Tekne çizilen çemberin dışına çıkar çıkmaz telefonunda konum alarmı çaldı. Uyandın, motoru çalıştırıp yeniden demirledin; tekne kayalara hiç yaklaşmadı.' }
 ];
 let cur = SC[0];
-$('sc').innerHTML = SC.map((s, i) => `<button data-i="${i}" aria-pressed="${i === 0}"><b>${s.ad}</b><span>${s.alt}</span></button>`).join('');
 // akü senaryosu zamanla oynar: cuma 19:00'dan pazartesi 08:00'e
 const GUN = ['Cuma', 'Cumartesi', 'Pazar', 'Pazartesi'], ALARM = .42;
 const saatYaz = u => { const h = 19 + u * 61, g = Math.floor(h / 24), d = Math.round((h % 24) * 60); return `${GUN[g]} ${String(Math.floor(d / 60) % 24).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}`; };
-const toastYaz = s => $('to').innerHTML = `<div class="toast"><b><span>Pruvatek · Deniz Yıldızı</span><span>${s.aku ? saatYaz(ALARM).replace('Cumartesi', 'Cmt') : s.saat}</span></b>${s.bildirim}</div>`;
-let akuT0 = null, akuAlarm = false;
+const toastYaz = s => $('to').innerHTML = `<div class="toast"><b><span>Pruvatek · Deniz Yıldızı</span><span>${s.saat}</span></b>${s.bildirim}</div>`;
+SC[0].saat = '23:18'; SC[1].saat = saatYaz(ALARM).replace('Cumartesi', 'Cmt'); SC[2].saat = '03:12';
+$('sc').innerHTML = SC.map((s, i) => `<button data-i="${i}" aria-pressed="${i === 0}"><small>${s.saat}</small><b>${s.ad}</b><span>${s.alt}</span><i><s></s></i></button>`).join('');
 function senaryo(s) {
- cur = s; akuT0 = null; akuAlarm = false;
+ cur = s;
  document.querySelectorAll('.aku').forEach(e => e.hidden = !s.aku);
  document.querySelectorAll('#sc button').forEach(b => b.setAttribute('aria-pressed', SC[b.dataset.i] === s));
  $('ra').textContent = s.ka; $('rb').textContent = s.kb;
  $('oa').textContent = s.oa; $('pa').textContent = s.pa; $('ob').textContent = s.ob; $('pb').textContent = s.pb;
- if (s.aku) $('to').innerHTML = ''; else toastYaz(s);
+ $('to').innerHTML = '';
  soluklastir();
 }
-$('sc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) senaryo(SC[b.dataset.i]); });
+// kaydırdıkça gece ilerler: bölüm 3'e ayrılır, her bölümde olay baştan sona oynar
+const gz = $('gz');
+const gezBoy = () => Math.max(1, gz.offsetHeight - innerHeight + 60);
+$('sc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+ scrollTo({ top: gz.getBoundingClientRect().top + scrollY - 60 + (+b.dataset.i + .9) / 3 * gezBoy(), behavior: azHareket.matches ? 'auto' : 'smooth' }); });
+let bolum = -1, alarmVar = null;
+function hikaye() {
+ const p = Math.max(0, Math.min(.9999, (60 - gz.getBoundingClientRect().top) / gezBoy())) * 3, i = Math.floor(p), u = Math.max(0, Math.min(1, (p - i - .05) / .75));
+ if (i !== bolum) { bolum = i; alarmVar = null; senaryo(SC[i]); }
+ document.querySelectorAll('#sc s').forEach((e, k) => e.style.width = (k < i ? 100 : k > i ? 0 : u * 100) + '%');
+ const al = cur.oyna(u);
+ if (al !== alarmVar) { alarmVar = al; if (al) toastYaz(cur); else $('to').innerHTML = ''; }
+ soluklastir();
+}
 
 // Ayırıcı
 let split = .5;
@@ -331,8 +366,8 @@ const st = $('st'), dv = $('dv');
 // çizgi kaydıkça daralan taraftaki yazılar sığmadıkça solar
 function soluklastir() {
  const W = st.clientWidth; if (!W) return;
- [['.tag.a', '#ra', '#aa', 0], ['.tag.v', '#rb', '#ab', 1]].forEach(g => { const sag = g.pop(), yer = (sag ? 1 - split : split) * W - 24;
-  g.forEach(q => { const e = st.querySelector(q); if (e) e.style.opacity = Math.max(0, Math.min(1, (yer - e.offsetWidth) / 70)); }); });
+ [['.tag.a', '#ra', '#aa', 0], ['.tag.v', '#rb', '#ab', 1]].forEach(g => { const sag = g.pop(), yer = (sag ? 1 - split : split) * W - 14;
+  g.forEach(q => { const e = st.querySelector(q); if (e) e.style.opacity = Math.max(0, Math.min(1, (yer - e.offsetWidth) / 40)); }); });
  $('to').style.opacity = Math.max(0, Math.min(1, (.74 - split) / .14));
  const o = v => String(Math.max(.15, Math.min(1, (v - .15) / .3)));
  $('oa').parentElement.style.opacity = o(split); $('ob').parentElement.style.opacity = o(1 - split);
@@ -649,6 +684,7 @@ function dunya(renderer, icMekan = false) {
  for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.RingGeometry(1.1, 1.22, 48), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: T.DoubleSide })); r.rotation.x = -Math.PI / 2; r.renderOrder = 3; halkalar.add(r); }
  yag.rotation.x = -Math.PI / 2; yag.position.set(-6.8, .09, .6); yag.renderOrder = 3; sc.add(yag);
  // koy: demir zinciri, Pruvatek'in izin verdiği çember, sürüklenme izi
+ const yukari0 = new T.Vector3(0, 1, 0), SON = new T.Vector3(-7.2, 0, 9.6), SON_Y = .6; // sürüklenen teknenin vardığı yer ve dönüşü
  const koy = new T.Group(); sc.add(koy);
  const halka = new T.Group(); koy.add(halka);
  const halkaM = new T.MeshBasicMaterial({ color: 0xd6bf88, transparent: true, opacity: .85, side: T.DoubleSide, depthWrite: false });
@@ -656,7 +692,22 @@ function dunya(renderer, icMekan = false) {
  halka.position.set(1.5, .1, 0); halka.renderOrder = 3;
  const iz = new T.Group(); koy.add(iz);
  const izM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .35, depthWrite: false });
- for (let i = 0; i < 11; i++) { const d = new T.Mesh(new T.CircleGeometry(.16, 12), izM); d.rotation.x = -Math.PI / 2; d.position.set(-7.5 * i / 14, .1, 9 * i / 14); iz.add(d); }
+ for (let i = 0; i < 11; i++) { const d = new T.Mesh(new T.CircleGeometry(.16, 12), izM); d.rotation.x = -Math.PI / 2; d.position.set(SON.x * i / 13, .1, SON.z * i / 13); iz.add(d); }
+ // koyun kayalık kıyısı: çapası tarayan tekne buraya oturur. KD: kıyıya doğru, KT: kıyı boyunca
+ const tasM = new T.MeshStandardMaterial({ color: 0x6b675f, roughness: .95, flatShading: true }), yosunM = new T.MeshStandardMaterial({ color: 0x2c372c, roughness: 1, flatShading: true });
+ const KD = new T.Vector3(-.93, 0, .37), KT = new T.Vector3(.37, 0, .93), kiyi = (d, u, y = 0) => SON.clone().addScaledVector(KD, d).addScaledVector(KT, u).setY(y);
+ for (let i = 0; i < 22; i++) {
+  const alt = i < 7, u = alt ? -3 + i : -9 + (i - 7) * 1.25, d = alt ? -.6 + (i % 3) * .5 : 1.2 + 1.1 * Math.sin(i * 1.7), k = alt ? .75 + (i % 3) * .2 : 1 + (i * 7 % 5) * .25;
+  const m = new T.Mesh(new T.DodecahedronGeometry(k, 0), tasM); m.scale.set(1, .5 + (i % 3) * .12, .9); m.rotation.set(i * .7, i * 1.3, i * .4);
+  m.position.copy(kiyi(d, u, alt ? -.35 : -.2 + (i % 4) * .12)); koy.add(m);
+ }
+ const tepeYap = (R, merkez, agac) => { const g = new T.SphereGeometry(R, 40, 12, 0, 6.283, 0, Math.PI / 2), a = g.attributes.position;
+  for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), y = a.getY(i), n = 1 + .1 * Math.sin(x * .7) * Math.cos(z * .5) + .06 * Math.sin(x * 1.9 + z * 1.3); a.setXYZ(i, x * n, y * .45 * n - .5, z * n); }
+  g.computeVertexNormals(); const tepe = new T.Mesh(g, yosunM); tepe.position.copy(merkez); koy.add(tepe);
+  const agM = new T.MeshStandardMaterial({ color: 0x24342a, roughness: 1, flatShading: true });
+  for (let i = 0; i < agac; i++) { const a2 = i * 2.4, r2 = 2 + (i * 37 % Math.round(R * .75)); const ag = new T.Mesh(new T.ConeGeometry(.65, 2.2, 6), agM);
+   ag.position.set(tepe.position.x + Math.cos(a2) * r2, 0, tepe.position.z + Math.sin(a2) * r2); ag.position.y = R * .45 * Math.sqrt(Math.max(0, 1 - (r2 / R) ** 2)) - .5 + .9; koy.add(ag); } };
+ tepeYap(11, kiyi(14, 0), 30); tepeYap(15, new T.Vector3(-30, 0, -14), 40); tepeYap(12, new T.Vector3(-6, 0, -26), 26);
  const zincir = new T.Mesh(new T.CylinderGeometry(.025, .025, 1, 6), new T.MeshStandardMaterial({ color: 0x8a9298, metalness: .8, roughness: .4 }));
  { const a = new T.Vector3(6.55, 1.45, 0), b = new T.Vector3(9.4, -.6, 0), d = b.clone().sub(a); zincir.geometry.translate(0, .5, 0); zincir.position.copy(a); zincir.scale.y = d.length(); zincir.quaternion.setFromUnitVectors(yukari, d.normalize()); }
  boat.add(zincir);
@@ -800,8 +851,9 @@ function dunya(renderer, icMekan = false) {
   koy.visible = koyda; zincir.visible = koyda; halka.visible = koyda && !!s.ring; iz.visible = koyda && dr > .4;
   pl.intensity = koyda ? 0 : 1.4; pl2.intensity = koyda ? 0 : 1.6; yag.visible = sink > .3; yag.material.opacity = Math.min(1, sink * 1.4);
   // batma: tekne kıçtan oturur, hafif yatar; kokpit su altında kalır. sürüklenme: tekne ekranın soluna, koyun açığına gider
-  boat.position.set(mv * .2 - dr * 7.5, -sink * .85 + .03 * Math.sin(t * 1.3), mv * 1.9 + dr * 9);
-  boat.rotation.set(.012 * Math.sin(t * .9) + sink * .07, mv * .45 + dr * .6, sink * .16 + .006 * Math.sin(t * 1.1));
+  const yol = dr * dr * (3 - 2 * dr), otur = Math.max(0, Math.min(1, (dr - .8) / .2)), sal = 1 - otur; // sona doğru tekne kayalara çıkar, yatar, sallanması durur
+  boat.position.set(mv * .2 + SON.x * yol, -sink * .85 + .03 * sal * Math.sin(t * 1.3) + otur * .7, mv * 1.9 + SON.z * yol);
+  boat.rotation.set(.012 * sal * Math.sin(t * .9) + sink * .07 - otur * .07, mv * .45 + SON_Y * yol, sink * .16 + .006 * sal * Math.sin(t * 1.1) + otur * .26);
   boat.updateMatrixWorld(true); halatlar.forEach(m => { m.visible = !koyda; ipGer(m); });
   const h = -.66 + (s.water ?? .06) * 1.1; bilge.visible = sink < .3; halkalar.visible = sink > .3; halkalar.children.forEach((r, i) => { const k = ((t * .25 + i / 3) % 1); r.scale.setScalar(1 + k * 2.2); r.material.opacity = .32 * (1 - k); });
   if (Math.abs(h - lastH) > .004) { bilge.geometry.dispose(); bilge.geometry = sintineGeo(h); lastH = h; }
@@ -948,20 +1000,11 @@ function kare() {
  }
  if (cOn) {
   const [w, h] = boyut(cr, ccam, cc), dar = w < 640;
-  if (cur.aku) {
-   if (akuT0 === null) akuT0 = el;
-   const u = Math.min(1, (el - akuT0) / 10), vA = 12.7 - u * 2.2, vB = 12.7 - Math.min(u, ALARM) * 1.45;
-   cur.A.bat = (vA - 10.5) / 2.2; cur.B.bat = (vB - 10.5) / 2.2;
-   cur.A.lights = vA > 11.1 ? 1 : vA > 10.75 ? (Math.sin(el * 37) > .2 ? .7 : .05) : 0; cur.B.lights = u < ALARM ? 1 : 0;
-   if (u >= ALARM && !akuAlarm) { akuAlarm = true; toastYaz(cur); }
-   $('ra').textContent = u < 1 ? 'Akü boşalıyor' : cur.ka; $('rb').textContent = u < ALARM ? 'Akü boşalıyor' : u < 1 ? 'Işıklar söndürüldü' : cur.kb;
-   soluklastir(); [['aa', vA], ['ab', vB]].forEach(([id, v]) => { const e = $(id), f = Math.max(0, (v - 10.5) / 2.2);
-    e.children[0].textContent = saatYaz(u); e.children[1].firstChild.style.width = f * 100 + '%';
-    e.children[1].firstChild.style.background = v < 11.8 ? 'var(--warn)' : 'var(--ok)'; e.children[2].textContent = v.toFixed(1).replace('.', ',') + ' V'; });
-  }
+  hikaye();
   for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) for (const k of ['sink', 'moved', 'drift', 'water', 'bat', 'lights']) { const v = h2[k] ?? VARS[k]; d[k] = azHareket.matches ? v : d[k] + (v - d[k]) * Math.min(1, dt * 2.5); }
-  for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) { d.shore = h2.shore; d.line = h2.line; d.koy = h2.koy; d.ring = h2.ring; }
-  ccam.position.set(dar ? 22 : 17, dar ? 26 : 20, dar ? 16 : 12); ccam.lookAt(-1.2, 0, .8);
+  for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) { d.shore = h2.shore; d.line = h2.line; d.koy = h2.koy; d.ring = h2.ring; d.pump = h2.pump; }
+  if (cur.A.koy) { ccam.position.set(dar ? 24 : 19, dar ? 38 : 30, dar ? 26 : 21); ccam.lookAt(-4.2, 0, 4.6); }
+  else { ccam.position.set(dar ? 22 : 17, dar ? 26 : 20, dar ? 16 : 12); ccam.lookAt(-1.2, 0, .8); }
   const sx = Math.round(split * w);
   cr.setViewport(0, 0, w, h);
   cr.setScissor(0, 0, sx, h); C.durum(cA, el); cr.render(C.sc, ccam);
