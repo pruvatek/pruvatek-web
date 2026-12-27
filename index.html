@@ -134,9 +134,15 @@ section{padding:84px 0}
 .toast{background:rgba(246,243,236,.97);color:var(--bandInk);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.35);animation:in .35s ease-out;border-left:4px solid var(--acc)}
 .toast b{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5D6D84;margin-bottom:2px}
 .res{position:absolute;bottom:14px;z-index:2;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;max-width:44%}
-.res.a{left:14px;background:var(--warn);color:#0A1830}.res.b{right:14px;background:var(--ok);color:#0A2A20}
+.res.a{left:14px;background:var(--warn);color:#0A1830}
+.tag,.res,.toasts,.aku{transition:opacity .15s}
+.aku{position:absolute;bottom:62px;z-index:2;display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 10px;background:rgba(4,12,26,.85);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.aku[hidden]{display:none}.aku.a{left:14px}.aku.b{right:14px}
+.aku small{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.aku span{position:relative;width:44px;height:20px;border:2px solid var(--ink);border-radius:4px;padding:2px}.aku span::after{content:"";position:absolute;right:-6px;top:5px;width:3px;height:6px;background:var(--ink);border-radius:0 2px 2px 0}
+.aku i{display:block;height:100%;border-radius:1px;background:var(--ok)}
+.aku b{font-size:18px;font-variant-numeric:tabular-nums}.res.b{right:14px;background:var(--ok);color:#0A2A20}
 .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
-.out div{border-top:3px solid var(--warn);padding-top:14px}.out div+div{border-color:var(--ok)}
+.out div{border-top:3px solid var(--warn);padding-top:14px;transition:opacity .15s}.out div+div{border-color:var(--ok)}
 .out h3{margin-bottom:8px}.out p{color:var(--mut)}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
 .ctl{display:flex;gap:12px;align-items:center;margin-top:14px}
@@ -225,7 +231,7 @@ footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);tex
 </header>
 
 <div class="qs"><div class="w">
- <p>Kara elektriği gece kesildi mi?</p><p>Sintine pompası kaç kez çalıştı?</p><p>Gece demir taradı mı?</p><p>Işıklar açık mı kaldı?</p>
+ <p>Kara elektriği gece kesildi mi?</p><p>Sintine pompası kaç kez çalıştı?</p><p>Gece çapa taradı mı?</p><p>Işıklar açık mı kaldı?</p>
 </div></div>
 
 <section id="gece"><div class="w">
@@ -237,6 +243,7 @@ footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);tex
   <span class="tag a">Pruvatek yok</span><span class="tag v">Pruvatek var</span>
   <div class="toasts" id="to" aria-live="polite"></div>
   <div class="res a" id="ra"></div><div class="res b" id="rb"></div>
+  <div class="aku a" id="aa" hidden><small></small><span><i></i></span><b></b></div><div class="aku b" id="ab" hidden><small></small><span><i></i></span><b></b></div>
   <div class="div" id="dv" role="slider" tabindex="0" aria-label="Karşılaştırma çizgisi" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50"><i>‹›</i></div>
  </div>
  <div class="out"><div><h3 id="oa"></h3><p id="pa"></p></div><div><h3 id="ob"></h3><p id="pb"></p></div></div>
@@ -248,7 +255,7 @@ footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);tex
  <div class="feat">
   <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><path d="M20 5c-6 8-10 13-10 18a10 10 0 0 0 20 0c0-5-4-10-10-18z"/><path d="M15 25a5 5 0 0 0 5 5"/></svg><h3>Su alırsa söyler</h3><p>Sintine pompası her zamankinden sık ya da uzun çalışırsa haber verir. Su almaya başlayan tekne çoğu zaman önce böyle belli eder.</p></div>
   <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><rect x="6" y="12" width="26" height="18" rx="3"/><path d="M32 18h3v6h-3M11 21h6M14 18v6M22 21h5"/></svg><h3>Aküyü korur</h3><p>Akü düşünce uyarır. 11,8 V'un altında bir dakika kalırsa kutu kendi yaktığı ışıkları söndürür; kritik devrelere dokunmaz.</p></div>
-  <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><circle cx="20" cy="17" r="5"/><path d="M20 35s11-10 11-18a11 11 0 0 0-22 0c0 8 11 18 11 18z"/></svg><h3>Yerinden oynarsa bilir</h3><p>Limanda tekne yerinden oynarsa ya da koyda demir tararsa telefonuna yazar.</p></div>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><circle cx="20" cy="17" r="5"/><path d="M20 35s11-10 11-18a11 11 0 0 0-22 0c0 8 11 18 11 18z"/></svg><h3>Yerinden oynarsa bilir</h3><p>Limanda tekne yerinden oynarsa ya da koyda çapa tararsa telefonuna yazar.</p></div>
   <div><svg viewBox="0 0 40 40" fill="none" stroke="#0E1F38" stroke-width="2.4"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M14 13h12M14 19h12M14 25h7"/></svg><h3>İnternetsiz de çalışır</h3><p>Teknedeki dokunmatik ekran her şeyi gösterir ve yönetir. İnternet giderse tekne yine kendi kendine çalışır.</p></div>
  </div>
 </div></section>
@@ -288,35 +295,51 @@ const SC = [
    oa: 'Sabah tekne kıçtan oturmuş.', pa: 'Gece kara elektriği kesildi, pompa aküyle çalıştı. Akü bitince pompa durdu; sızan su makine dairesini doldurdu. Kimse bilmiyordu.',
    ob: 'Sabah sintine kuru.', pb: 'Pompa her zamankinden sık çalışmaya başlayınca telefonuna bildirim geldi. Marinayı aradın, görevli kara elektriğini yeniden bağladı. Sızıntı için usta çağrıldı.' },
  { ad: 'Işıklar açık kaldı', alt: 'Hafta sonu, kara elektriği yok',
-   A: { shore: false, bat: 0, lights: 0 }, B: { shore: false, bat: .5, lights: 0 },
-   ka: 'Akü bitti', kb: 'Akü yarı dolu', saat: 'Cmt 02:10',
+   A: { shore: false, bat: 1, lights: 1 }, B: { shore: false, bat: 1, lights: 1 }, aku: true,
+   ka: 'Akü bitti', kb: 'Akü korundu', saat: 'Cmt 02:10',
    bildirim: 'Akü düşük. Açık devreler: salon ışığı, kokpit ışığı.',
-   oa: 'Pazartesi motor çalışmıyor.', pa: 'Cuma akşamı salon ışıkları açık kaldı. Hafta sonu akü tamamen bitti ve derin deşarjdan zarar gördü.',
+   oa: 'Pazartesi motor çalışmıyor.', pa: 'Cuma akşamı salon ışıkları açık kaldı. Işıklar bütün gece aküyü çekti; akü tamamen bitti ve derin deşarjdan zarar gördü.',
    ob: 'Pazartesi motor ilk denemede çalışıyor.', pb: 'Akü düşünce telefonuna bildirim geldi, ışıkları uygulamadan söndürdün. Sen görmesen bile akü 11,8 V altında kalınca kutu kendi yaktığı ışıkları söndürür.' },
- { ad: 'Demir taradı', alt: 'Koyda demirli, gece rüzgâr döndü',
+ { ad: 'Çapa taradı', alt: 'Koyda demirli, gece rüzgâr döndü',
    A: { koy: true, shore: false, bat: 1, drift: 1 }, B: { koy: true, ring: true, shore: false, bat: 1, drift: 0 },
    ka: 'Tekne sürüklenip gitti', kb: 'Tekne demirlediği yerde', saat: '03:12',
    bildirim: 'Konum alarmı: tekne demirlediği yerden uzaklaşıyor.',
-   oa: 'Sabah tekne koyun açığında.', pa: 'Gece rüzgâr döndü, demir tutmadı. Tekne yavaş yavaş sürüklendi, demir zinciri dipte iz bırakarak arkasından geldi. Kimse fark etmedi.',
+   oa: 'Sabah tekne koyun açığında.', pa: 'Gece rüzgâr döndü, çapa tutmadı. Tekne yavaş yavaş sürüklendi, çapa zinciri dipte iz bırakarak arkasından geldi. Kimse fark etmedi.',
    ob: 'Tekne demirlediği yerde.', pb: 'Tekne çizilen çemberin dışına çıkar çıkmaz telefonunda konum alarmı çaldı. Uyandın, motoru çalıştırıp yeniden demirledin.' }
 ];
 let cur = SC[0];
 $('sc').innerHTML = SC.map((s, i) => `<button data-i="${i}" aria-pressed="${i === 0}"><b>${s.ad}</b><span>${s.alt}</span></button>`).join('');
+// akü senaryosu zamanla oynar: cuma 19:00'dan pazartesi 08:00'e
+const GUN = ['Cuma', 'Cumartesi', 'Pazar', 'Pazartesi'], ALARM = .42;
+const saatYaz = u => { const h = 19 + u * 61, g = Math.floor(h / 24), d = Math.round((h % 24) * 60); return `${GUN[g]} ${String(Math.floor(d / 60) % 24).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}`; };
+const toastYaz = s => $('to').innerHTML = `<div class="toast"><b><span>Pruvatek · Deniz Yıldızı</span><span>${s.aku ? saatYaz(ALARM).replace('Cumartesi', 'Cmt') : s.saat}</span></b>${s.bildirim}</div>`;
+let akuT0 = null, akuAlarm = false;
 function senaryo(s) {
- cur = s;
+ cur = s; akuT0 = null; akuAlarm = false;
+ document.querySelectorAll('.aku').forEach(e => e.hidden = !s.aku);
  document.querySelectorAll('#sc button').forEach(b => b.setAttribute('aria-pressed', SC[b.dataset.i] === s));
  $('ra').textContent = s.ka; $('rb').textContent = s.kb;
  $('oa').textContent = s.oa; $('pa').textContent = s.pa; $('ob').textContent = s.ob; $('pb').textContent = s.pb;
- $('to').innerHTML = `<div class="toast"><b><span>Pruvatek · Deniz Yıldızı</span><span>${s.saat}</span></b>${s.bildirim}</div>`;
+ if (s.aku) $('to').innerHTML = ''; else toastYaz(s);
+ soluklastir();
 }
 $('sc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) senaryo(SC[b.dataset.i]); });
-senaryo(SC[0]);
 
 // Ayırıcı
 let split = .5;
 const st = $('st'), dv = $('dv');
-const setSplit = x => { split = Math.min(.9, Math.max(.1, x)); dv.style.left = split * 100 + '%'; dv.setAttribute('aria-valuenow', Math.round(split * 100)); };
-setSplit(.5);
+// çizgi kaydıkça daralan taraftaki yazılar sığmadıkça solar
+function soluklastir() {
+ const W = st.clientWidth; if (!W) return;
+ [['.tag.a', '#ra', '#aa', 0], ['.tag.v', '#rb', '#ab', 1]].forEach(g => { const sag = g.pop(), yer = (sag ? 1 - split : split) * W - 24;
+  g.forEach(q => { const e = st.querySelector(q); if (e) e.style.opacity = Math.max(0, Math.min(1, (yer - e.offsetWidth) / 70)); }); });
+ $('to').style.opacity = Math.max(0, Math.min(1, (.74 - split) / .14));
+ const o = v => String(Math.max(.15, Math.min(1, (v - .15) / .3)));
+ $('oa').parentElement.style.opacity = o(split); $('ob').parentElement.style.opacity = o(1 - split);
+}
+const setSplit = x => { split = Math.min(.9, Math.max(.1, x)); dv.style.left = split * 100 + '%'; dv.setAttribute('aria-valuenow', Math.round(split * 100)); soluklastir(); };
+addEventListener('resize', soluklastir);
+setSplit(.5); senaryo(SC[0]);
 let drag = false;
 dv.addEventListener('pointerdown', e => { drag = true; dv.setPointerCapture(e.pointerId); });
 dv.addEventListener('pointermove', e => { if (drag) { const r = st.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); } });
@@ -327,7 +350,7 @@ const SPOTS = {
  kutu: ['Pruvatek kutusu', 'Elektrik panosunun yanına takılır. Devreleri yönetir, aküyü ölçer, alarmları üretir. İnternet olmasa da çalışmaya devam eder.'],
  aku: ['Akü', 'Ev aküsünün gerilimi sürekli ölçülür. Düşerse uyarı gelir; 11,8 V altında bir dakika kalırsa kutu kendi yaktığı ışıkları söndürür.'],
  pompa: ['Sintine pompası', 'Pompanın ne sık ve ne uzun çalıştığı izlenir. Her zamankinden sık çalışıyorsa tekne su alıyor olabilir: haber verilir. Paneldeki anahtarı her zaman çalışır.'],
- gps: ['GPS', 'Teknenin konumu bilinir. Limanda yerinden oynarsa ya da demirde tararsa telefonuna yazar.'],
+ gps: ['GPS', 'Teknenin konumu bilinir. Limanda yerinden oynarsa ya da koyda çapa tararsa telefonuna yazar.'],
  ekran: ['Tekne ekranı', 'Teknedeki dokunmatik ekran. İnternet yokken de her şey buradan yönetilir; kritik ayarlar yalnızca buradan kaldırılır.'],
  isik: ['Işıklar ve devreler', 'Salon, kokpit, güverte… "Dene" bölümündeki düğmelerle aç kapat, dışarıdan ve içeriden hemen gör. Telefondan da aynısını yaparsın; kaptanına ve misafirine süreli yetki verirsin.'],
  konum: ['Konum (GPS)', 'Konum, flybridge üstündeki GPS anteninden gelir. Tekne çizilen çemberin dışına çıkarsa telefonuna yazar. Örnek konum: 36°45,1′ K · 28°56,3′ D, Göcek.']
@@ -639,6 +662,8 @@ function dunya(renderer, icMekan = false) {
  boat.add(zincir);
  [-4.5, -1.5, 1.5].forEach(x => { const f = new T.Mesh(new T.CylinderGeometry(.14, .14, .7, 10), new T.MeshStandardMaterial({ color: 0x1d3c57, roughness: .6 })); f.position.set(x, .75, -2.13); boat.add(f); });
  const salon = new T.PointLight(0xffb46b, 0, 9, 2); salon.position.set(-.8, 2.0, 0); boat.add(salon);
+ // karşılaştırmada yukarıdan bakılır: açık ışıklar güverteye ve suya taşan sıcak bir parıltıyla görünsün
+ const parilti = new T.PointLight(0xffa860, 0, 11, 1.6); parilti.position.set(-1.2, 3.4, 0); if (!icMekan) boat.add(parilti);
  const spot = { kutu, aku, pompa, gps, isik: cock };
  let isiklar = () => {}, ekranYenile = () => {};
  if (icMekan) {
@@ -781,7 +806,7 @@ function dunya(renderer, icMekan = false) {
   const h = -.66 + (s.water ?? .06) * 1.1; bilge.visible = sink < .3; halkalar.visible = sink > .3; halkalar.children.forEach((r, i) => { const k = ((t * .25 + i / 3) % 1); r.scale.setScalar(1 + k * 2.2); r.material.opacity = .32 * (1 - k); });
   if (Math.abs(h - lastH) > .004) { bilge.geometry.dispose(); bilge.geometry = sintineGeo(h); lastH = h; }
   const b = s.bat ?? 1; batM.color.setRGB(1 - b * .7, .3 + b * .52, .24 + b * .4); batM.emissive.copy(batM.color);
-  M.glass.emissiveIntensity = s.lights ?? .035; salon.intensity = Math.min(.5, s.lights ?? 0) * 7;
+  M.glass.emissiveIntensity = (s.lights ?? .035) * (icMekan ? 1 : 2.2); salon.intensity = Math.min(.5, s.lights ?? 0) * 7; parilti.intensity = (s.lights ?? 0) * 14;
   led.material.color.set(s.shore === false ? 0x3a1a14 : 0x3dba6e);
   kablo.visible = s.shore !== false && !koyda;
   halatlar[0].visible = !koyda && s.line !== false;
@@ -923,6 +948,17 @@ function kare() {
  }
  if (cOn) {
   const [w, h] = boyut(cr, ccam, cc), dar = w < 640;
+  if (cur.aku) {
+   if (akuT0 === null) akuT0 = el;
+   const u = Math.min(1, (el - akuT0) / 10), vA = 12.7 - u * 2.2, vB = 12.7 - Math.min(u, ALARM) * 1.45;
+   cur.A.bat = (vA - 10.5) / 2.2; cur.B.bat = (vB - 10.5) / 2.2;
+   cur.A.lights = vA > 11.1 ? 1 : vA > 10.75 ? (Math.sin(el * 37) > .2 ? .7 : .05) : 0; cur.B.lights = u < ALARM ? 1 : 0;
+   if (u >= ALARM && !akuAlarm) { akuAlarm = true; toastYaz(cur); }
+   $('ra').textContent = u < 1 ? 'Akü boşalıyor' : cur.ka; $('rb').textContent = u < ALARM ? 'Akü boşalıyor' : u < 1 ? 'Işıklar söndürüldü' : cur.kb;
+   soluklastir(); [['aa', vA], ['ab', vB]].forEach(([id, v]) => { const e = $(id), f = Math.max(0, (v - 10.5) / 2.2);
+    e.children[0].textContent = saatYaz(u); e.children[1].firstChild.style.width = f * 100 + '%';
+    e.children[1].firstChild.style.background = v < 11.8 ? 'var(--warn)' : 'var(--ok)'; e.children[2].textContent = v.toFixed(1).replace('.', ',') + ' V'; });
+  }
   for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) for (const k of ['sink', 'moved', 'drift', 'water', 'bat', 'lights']) { const v = h2[k] ?? VARS[k]; d[k] = azHareket.matches ? v : d[k] + (v - d[k]) * Math.min(1, dt * 2.5); }
   for (const [d, h2] of [[cA, cur.A], [cB, cur.B]]) { d.shore = h2.shore; d.line = h2.line; d.koy = h2.koy; d.ring = h2.ring; }
   ccam.position.set(dar ? 22 : 17, dar ? 26 : 20, dar ? 16 : 12); ccam.lookAt(-1.2, 0, .8);
