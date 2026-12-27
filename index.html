@@ -43,10 +43,12 @@ nav .l a{text-decoration:none;color:var(--mut)}nav .l a:hover{color:var(--ink)}
 .c{background:var(--acc);color:#0A1830!important;padding:9px 16px;border-radius:99px;font-weight:600}
 
 /* hero */
-.hero{position:relative;height:min(92vh,880px);min-height:620px;background:#040C1A;overflow:hidden}
-.viewport{position:absolute;inset:0}
+.hero{position:relative;min-height:max(620px,min(92vh,880px));background:#040C1A;overflow:hidden}
+.viewport{position:absolute;top:0;bottom:0;right:0;left:calc(max(20px,(100vw - 1240px)/2) + 540px)}
+.ayrac{position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;background:#040C1A;z-index:2;pointer-events:none}
+.etk{position:absolute;left:12px;top:12px;z-index:3;font-size:12px;font-weight:600;background:rgba(4,12,26,.8);padding:4px 10px;border-radius:6px;color:var(--ink);pointer-events:none}.etk.ic{top:calc(50% + 15px)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.hcopy{position:absolute;left:0;top:0;bottom:0;width:min(560px,100%);padding:clamp(28px,6vh,72px) 20px 20px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;gap:18px;pointer-events:none;background:linear-gradient(90deg,rgba(4,12,26,.92) 40%,rgba(4,12,26,0))}
+.hcopy{position:relative;min-height:inherit;width:min(560px,100%);padding:clamp(28px,6vh,72px) 20px 20px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;gap:18px;pointer-events:none}
 .hcopy>*{pointer-events:auto}
 .hcopy p{font-size:18px;color:#C9D8D8;max-width:30em}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -70,12 +72,12 @@ nav .l a{text-decoration:none;color:var(--mut)}nav .l a:hover{color:var(--ink)}
 .info h3{margin-bottom:6px}
 #ix{position:absolute;right:4px;top:4px;border:0;background:none;width:44px;height:44px;font-size:22px;color:var(--bandInk)}
 .hint{position:absolute;right:20px;top:18px;z-index:3;font-size:13px;color:var(--mut);transition:opacity .4s}
-.tur{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100% - 32px))}
+.tur{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100% - 32px))}
 .tur[hidden]{display:none}
-.tur button{border:0;border-radius:99px;padding:10px 14px;min-height:44px;background:rgba(4,12,26,.85);font-size:14px;font-weight:600}
+.tur button{border:0;border-radius:99px;padding:6px 12px;min-height:36px;background:rgba(4,12,26,.85);font-size:13px;font-weight:600}
 .tur button[aria-pressed=true]{background:var(--acc);color:#0A1830}
-@media(min-width:761px){.tur{left:auto;right:20px;transform:none;justify-content:flex-end}.info{bottom:84px}}
-.pn{position:absolute;right:20px;top:46px;z-index:4;width:250px;background:rgba(4,12,26,.86);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:761px){.tur{left:auto;right:12px;transform:none;justify-content:flex-end;width:min(560px,calc(100% - 24px))}.info{bottom:84px}}
+.pn{max-width:440px;background:rgba(13,29,54,.9);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pn>b,#ks{grid-column:1/-1}.pn button[data-l]{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:8px 10px;min-height:64px;font-size:13px}
 .pn[hidden]{display:none}
 .pn>b{font-size:13px;color:var(--mut);font-weight:600;margin:0 2px 2px}
 .pn button{display:flex;align-items:center;gap:10px;border:0;border-radius:10px;background:rgba(234,242,241,.08);min-height:44px;padding:0 12px;font-size:14px;font-weight:600;text-align:left}
@@ -91,12 +93,13 @@ nav .l a{text-decoration:none;color:var(--mut)}nav .l a:hover{color:var(--ink)}
 #ik canvas{position:static;display:block;width:100%;height:auto;border-radius:10px;margin-top:10px}
 #ik button{margin-top:10px;border:0;border-radius:99px;background:var(--bandInk);color:var(--band);padding:0 16px;min-height:44px;font-weight:600;font-size:14px}
 #ik[hidden]{display:none}
-@media(max-width:760px){.pn{left:8px;right:8px;top:8px;width:auto;flex-direction:row;flex-wrap:wrap;padding:8px}.pn>b{display:none}.pn button{flex:1 1 40%;min-height:40px;font-size:13px;padding:0 10px}.ht{top:auto;bottom:118px}}
+@media(max-width:760px){.pn button{font-size:13px;padding:0 10px}.ht{top:56px}}
+@media(min-width:761px) and (max-height:820px){.hcopy{gap:12px;padding-top:24px}.hero h1{font-size:clamp(34px,4.2vw,48px)}.hcopy p{font-size:16px}}
 .load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mut);font-size:14px}
 @media(max-width:760px){
  .hero{height:auto;min-height:0;display:flex;flex-direction:column-reverse}
- .hcopy{position:relative;width:100%;background:none;padding:28px 20px 8px}
- .viewport{position:relative;inset:auto;height:62vh;min-height:380px}
+ .hcopy{position:relative;min-height:0;width:100%;background:none;padding:28px 20px 8px}
+ .viewport{position:relative;inset:auto;height:90vh;min-height:620px}
  .now{margin-top:6px}
  .hint{top:auto;bottom:10px;left:20px}
  .info{position:fixed;bottom:76px;right:12px;z-index:30}
@@ -201,18 +204,18 @@ footer .yasal{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mut);tex
 </div></nav>
 
 <header class="hero">
- <div class="viewport" id="hv"><canvas id="hc" aria-label="Gece marinada bağlı motoryat, üç boyutlu"></canvas><div class="load" id="hl">Tekne hazırlanıyor…</div><div class="hint" id="hh">Sürükle: tekneyi döndür</div><div class="tur" id="tur" hidden></div>
-  <div class="pn" id="pn"><b id="pnb">Telefondan dene</b>
+ <div class="viewport" id="hv"><canvas id="hc" aria-label="Gece marinada bağlı motoryat, üç boyutlu"></canvas><div class="load" id="hl">Tekne hazırlanıyor…</div><div class="ayrac"></div><div class="etk">Dışarıdan · sürükle, döndür</div><div class="etk ic">İçeriden · sürükle, etrafına bak</div><div class="tur" id="tur"></div>
+  <div class="ht" id="ht" aria-live="polite"></div></div>
+ <div class="hcopy">
+  <h1>Sen evdesin. Teknen limanda yalnız.</h1>
+  <p>Pruvatek teknenin aküsünü, sintine pompasını ve konumunu gece gündüz izler. Ters giden bir şey olursa önce sen bilirsin.</p>
+  <div class="btns"><a class="b b1" href="#gece">Aynı geceyi iki kez yaşa</a></div>
+  <div class="pn" id="pn"><b id="pnb">Dene: telefondan ya da tekne ekranından</b>
    <button data-l="salon" aria-pressed="false"><i></i>Salon ışığı</button>
    <button data-l="kokpit" aria-pressed="false"><i></i>Kokpit ışığı</button>
    <button data-l="guverte" aria-pressed="false"><i></i>Güverte ışığı</button>
    <button id="ks" aria-pressed="false">Kara elektriği kesilsin (dene)</button>
   </div>
-  <div class="ht" id="ht" aria-live="polite"></div></div>
- <div class="hcopy">
-  <h1>Sen evdesin. Teknen limanda yalnız.</h1>
-  <p>Pruvatek teknenin aküsünü, sintine pompasını ve konumunu gece gündüz izler. Ters giden bir şey olursa önce sen bilirsin.</p>
-  <div class="btns"><a class="b b1" href="#gece">Aynı geceyi iki kez yaşa</a><button class="b b2" id="xr" aria-pressed="false">Teknenin içine gir</button></div>
   <div class="now" aria-label="Örnek tekne durumu">
    <div><span id="nA">Akü · şarjda</span><b id="nV">13,4 V</b></div>
    <div><span>Sintine</span><b>Kuru</b></div>
@@ -329,7 +332,7 @@ const SPOTS = {
  pompa: ['Sintine pompası', 'Pompanın ne sık ve ne uzun çalıştığı izlenir. Her zamankinden sık çalışıyorsa tekne su alıyor olabilir: haber verilir. Paneldeki anahtarı her zaman çalışır.'],
  gps: ['GPS', 'Teknenin konumu bilinir. Limanda yerinden oynarsa ya da demirde tararsa telefonuna yazar.'],
  ekran: ['Tekne ekranı', 'Teknedeki dokunmatik ekran. İnternet yokken de her şey buradan yönetilir; kritik ayarlar yalnızca buradan kaldırılır.'],
- isik: ['Işıklar ve devreler', 'Salon, kokpit, güverte… Sağ üstteki düğmelerle aç kapat, teknede hemen gör. Telefondan da aynısını yaparsın; kaptanına ve misafirine süreli yetki verirsin.'],
+ isik: ['Işıklar ve devreler', 'Salon, kokpit, güverte… "Dene" bölümündeki düğmelerle aç kapat, dışarıdan ve içeriden hemen gör. Telefondan da aynısını yaparsın; kaptanına ve misafirine süreli yetki verirsin.'],
  konum: ['Konum (GPS)', 'Konum, flybridge üstündeki GPS anteninden gelir. Tekne çizilen çemberin dışına çıkarsa telefonuna yazar. Örnek konum: 36°45,1′ K · 28°56,3′ D, Göcek.']
 };
 // teknedeki anlık durum (hero): ışıklar, kara elektriği, konum kayması
@@ -498,11 +501,11 @@ const tup = (pts, r, mat) => new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve
 
 /* ---------- dünya (sahne) ---------- */
 function dunya(renderer, icMekan = false) {
- const sc = new T.Scene();
- sc.fog = new T.FogExp2(0x0b1d29, .011);
+ const sc = new T.Scene(), K = icMekan ? .42 : 1; // tanıtım sahnesinde gece daha karanlık: ışıklar seçilsin
+ sc.fog = new T.FogExp2(icMekan ? 0x050e17 : 0x0b1d29, .011);
  const skyMat = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
   vertexShader: 'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'varying vec3 v;void main(){float h=max(v.y,0.);vec3 a=vec3(.11,.2,.27),b=vec3(.015,.04,.075);vec3 c=mix(a,b,pow(h,.45));c+=vec3(.25,.14,.07)*pow(1.-h,10.)*max(0.,dot(normalize(v.xz+1e-4),normalize(vec2(-.6,-1.))));gl_FragColor=vec4(c,1.);}' });
+  fragmentShader: 'varying vec3 v;void main(){float h=max(v.y,0.);vec3 a=vec3(.11,.2,.27)*'+K.toFixed(3)+',b=vec3(.015,.04,.075)*'+(.4+.6*K).toFixed(3)+';vec3 c=mix(a,b,pow(h,.45));c+=vec3(.25,.14,.07)*'+K.toFixed(3)+'*pow(1.-h,10.)*max(0.,dot(normalize(v.xz+1e-4),normalize(vec2(-.6,-1.))));gl_FragColor=vec4(c,1.);}' });
  const sky = new T.Mesh(new T.SphereGeometry(300, 32, 16), skyMat); sc.add(sky);
  // ortam yansıması
  const env = new T.Scene(); env.add(sky.clone());
@@ -516,14 +519,14 @@ function dunya(renderer, icMekan = false) {
  // tepeler ve kasaba ışıkları
  const hg = new T.CylinderGeometry(200, 200, 1, 160, 1, true), hp = hg.attributes.position;
  for (let i = 0; i < hp.count; i++) { if (hp.getY(i) > 0) { const a = Math.atan2(hp.getZ(i), hp.getX(i)); hp.setY(i, 6 + 14 * Math.abs(Math.sin(a * 2.3)) + 7 * Math.sin(a * 7.1) ** 2 + 3 * Math.sin(a * 19)); } else hp.setY(i, -1); }
- sc.add(new T.Mesh(hg, new T.MeshBasicMaterial({ color: 0x07121a, fog: false, side: T.DoubleSide })));
+ sc.add(new T.Mesh(hg, new T.MeshBasicMaterial({ color: icMekan ? 0x030a10 : 0x07121a, fog: false, side: T.DoubleSide })));
  const tl = []; for (let i = 0; i < 260; i++) { const a = -2.4 + Math.random() * 1.6; tl.push(Math.cos(a) * 190, .5 + Math.random() * Math.random() * 9, Math.sin(a) * 190); }
  const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(tl, 3));
  sc.add(new T.Points(tg, new T.PointsMaterial({ color: 0xffc27a, size: 2, sizeAttenuation: false, fog: false })));
  // ışıklar
- sc.add(new T.HemisphereLight(0x5b7a92, 0x0a141b, .55));
- const ml = new T.DirectionalLight(0xbcd2ee, .7); ml.position.set(-40, 50, -60); sc.add(ml);
- const kl = new T.DirectionalLight(0xffc89a, .25); kl.position.set(30, 10, 40); sc.add(kl);
+ sc.add(new T.HemisphereLight(0x5b7a92, 0x0a141b, .55 * K));
+ const ml = new T.DirectionalLight(0xbcd2ee, .7 * K); ml.position.set(-40, 50, -60); sc.add(ml);
+ const kl = new T.DirectionalLight(0xffc89a, .25 * K); kl.position.set(30, 10, 40); sc.add(kl);
  // deniz
  const deniz = new T.Mesh(G.water, new T.MeshStandardMaterial({ color: 0x0a2230, roughness: .14, metalness: .35, envMapIntensity: 1.2 })); deniz.renderOrder = 2; sc.add(deniz);
  // iskele
@@ -812,32 +815,34 @@ const vis = new Map();
 const io = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)), { rootMargin: '100px' });
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- hero: dışarıdan döndür, kapıdan salona gir ---------- */
-const hc = $('hc'), hr = rend(hc), H = dunya(hr, true), hcam = new T.PerspectiveCamera(36, 1, .05, 800);
-io.observe(hc); $('hl').remove();
+/* ---------- hero: üstte dışarıdan, altta içeriden; ikisi aynı anda ---------- */
+const hc = $('hc'), hr = rend(hc), H = dunya(hr, true), ecam = new T.PerspectiveCamera(34, 1, .05, 800), icam = new T.PerspectiveCamera(64, 1, .05, 800);
+io.observe(hc); $('hl').remove(); hr.setScissorTest(true);
 const V = a => new T.Vector3(...a);
-let th = .16, ph = .17, dragH = null, mod = 'dis', anim = null, yaw = 0, pit = 0;
-const camP = new T.Vector3(), camT = new T.Vector3(), icT = new T.Vector3(), tmp = new T.Vector3();
+let th = .9, ph = .34, dragH = null, anim = null, yaw = 0, pit = 0, thHedef = null;
+const eP = new T.Vector3(), eT = new T.Vector3(), camP = new T.Vector3(), camT = new T.Vector3(), icT = new T.Vector3(), tmp = new T.Vector3();
 const IC = { gir: [[-3.35, 1.8, 0], [1.6, 1.35, 0]], ekran: [[.15, 1.5, .45], [1.27, 1.12, .3]], kutu: [[-2.5, 1.55, -.3], [-2.7, 1.4, 1.3]], aku: [[-2.3, 1.55, .95], [-2.6, -.05, .35]], pompa: [[-1.9, 1.55, .9], [-2.0, -.5, 0]], isik: [[-3.2, 1.45, -.35], [.6, 1.75, .25]], konum: [[.15, 1.5, .45], [1.27, 1.12, .3]],
- l_salon: [[-3.25, 1.68, .55], [.8, 1.2, -.55]], l_kokpit: [[-2.2, 1.62, .1], [-5.8, 1.3, 0]], l_guverte: [[.05, 1.92, -.2], [5, 1.4, 0]] };
+ l_salon: [[-3.25, 1.68, .55], [.8, 1.2, -.55]], l_kokpit: [[-2.2, 1.62, .1], [-5.8, 1.3, 0]], l_guverte: [[.05, 1.92, -.2], [5, 1.4, 0]], l_kara: [[.15, 1.5, .45], [1.27, 1.12, .3]] };
 const ease = x => x * x * (3 - 2 * x);
-function disPoz(p, t) {
- const dar = hc.clientWidth < 760, r = dar ? 25 : 18.5, off = dar ? 0 : 4.2;
- p.set(Math.cos(th) * r * Math.cos(ph), 1.4 + Math.sin(ph) * r, Math.sin(th) * r * Math.cos(ph));
- t.set(-Math.sin(th) * off, 1.5, Math.cos(th) * off);
+// iki görüntünün yeri (css px, üstten): üst yarı dış, alt yarı iç
+function bolme(w, h) { const a = Math.round(h / 2) - 3; return { dis: [0, 0, w, a], ic: [0, a + 6, w, h - a - 6] }; }
+function disPoz(asp) {
+ const r = 17 * Math.max(1, Math.pow(1.8 / asp, .9));
+ eP.set(Math.cos(th) * r * Math.cos(ph), 1.4 + Math.sin(ph) * r, Math.sin(th) * r * Math.cos(ph)); eT.set(0, 1.2, 0);
 }
-function git(yol, hedef, sure, son) { anim = { egri: new T.CatmullRomCurve3([camP.clone(), ...yol.map(V)]), t0: camT.clone(), t1: hedef.isVector3 ? hedef.clone() : V(hedef), k: 0, sure: azHareket.matches ? .01 : sure, son }; yaw = pit = 0; HSP.forEach(([, b]) => b.style.display = 'none'); }
-hc.addEventListener('pointerdown', e => { thHedef = null; dragH = [e.clientX, e.clientY, th, ph, yaw, pit]; $('hh').style.opacity = 0; });
+function git(yol, hedef, sure) { anim = { egri: new T.CatmullRomCurve3([camP.clone(), ...yol.map(V)]), t0: camT.clone(), t1: hedef.isVector3 ? hedef.clone() : V(hedef), k: 0, sure: azHareket.matches ? .01 : sure }; yaw = pit = 0; }
+camP.set(...IC.gir[0]); camT.set(...IC.gir[1]); icT.copy(camT);
+hc.addEventListener('pointerdown', e => { const ic = e.offsetY > hc.clientHeight / 2; if (!ic) thHedef = null; dragH = [e.clientX, e.clientY, th, ph, yaw, pit, ic]; });
 addEventListener('pointermove', e => { if (!dragH) return; const dx = e.clientX - dragH[0], dy = e.clientY - dragH[1];
- if (mod === 'ic') { yaw = dragH[4] - dx * .005; pit = Math.min(.9, Math.max(-1.2, dragH[5] - dy * .004)); }
+ if (dragH[6]) { yaw = dragH[4] - dx * .005; pit = Math.min(.9, Math.max(-1.2, dragH[5] - dy * .004)); }
  else { th = dragH[2] + dx * .006; ph = Math.min(.9, Math.max(.08, dragH[3] + dy * .004)); } });
 addEventListener('pointerup', () => dragH = null);
 const HSP = Object.keys(SPOTS).map(k => { const b = document.createElement('button'); b.className = 'hs'; b.innerHTML = `<i></i><span>${SPOTS[k][0]}</span>`; b.setAttribute('aria-pressed', 'false'); b.onclick = () => sec(k); $('hv').appendChild(b); return [k, b]; });
 const GORUNEN = { dis: ['gps'], ic: ['ekran', 'kutu', 'aku', 'pompa', 'isik'] };
 $('tur').innerHTML = [...GORUNEN.ic, 'konum'].map(k => `<button data-k="${k}" aria-pressed="false">${SPOTS[k][0]}</button>`).join('');
 $('tur').addEventListener('click', e => { const b = e.target.closest('button'); if (b) sec(b.dataset.k); });
-let secili = null, bekle = null, ekranKirli = true, girIsik = false;
-const LS = { salon: 0, kokpit: 0, guverte: 0 };
+let secili = null, bekle = null, ekranKirli = true;
+const LS = { salon: 1, kokpit: 0, guverte: 0 };
 function bildir(msg, baslik, aksiyon) {
  const d = document.createElement('div'); d.className = 'toast';
  d.innerHTML = `<b><span>${baslik}</span><span>şimdi</span></b>`; d.appendChild(document.createTextNode(msg));
@@ -852,46 +857,28 @@ function durumYaz() {
  $('ks').setAttribute('aria-pressed', !DS.kara); $('ks').textContent = DS.kara ? 'Kara elektriği kesilsin (dene)' : 'Kara elektriğini geri bağla';
  ekranKirli = true;
 }
-// ışığı aç/kapat; içerideysek kamera o ışığa döner
+// ışığı aç/kapat: dış görüntü o yana döner, iç görüntü o ışığa bakar
 const DIS_ACI = { salon: 1.25, kokpit: 2.55, guverte: .25, kara: 4.35 };
-let thHedef = null;
-function disBak(k) { if (mod !== 'dis' || azHareket.matches) return; const a = DIS_ACI[k], n = Math.round((th - a) / 6.283); thHedef = a + n * 6.283; }
-function panelYaz() { $('pn').hidden = mod !== 'ic' && mod !== 'dis'; $('pnb').textContent = mod === 'ic' ? 'Tekne ekranından dene' : 'Telefondan dene'; }
-function isik(k, v, bak) {
- DS[k] = v ? 1 : 0; durumYaz(); if (bak) disBak(k);
- if (bak && (mod === 'ic' || mod === 'gir')) { sec(null); if (anim) bekle = 'l_' + k; else git([IC['l_' + k][0]], IC['l_' + k][1], 1.4, 'ic'); }
-}
+function disBak(k) { if (azHareket.matches) return; const a = DIS_ACI[k], n = Math.round((th - a) / 6.283); thHedef = a + n * 6.283; }
+function icBak(k) { sec(null); if (anim) bekle = k; else git([IC[k][0]], IC[k][1], 1.4); }
+function isik(k, v, bak) { DS[k] = v ? 1 : 0; durumYaz(); if (bak) { disBak(k); icBak('l_' + k); } }
 $('pn').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) isik(b.dataset.l, !DS[b.dataset.l], true); });
 $('ks').onclick = () => {
- DS.kara = DS.kara ? 0 : 1; durumYaz(); disBak('kara');
- if (!DS.kara) bildir('Kara elektriği yok, akü şarj olmuyor. Ekranda ve uygulamada akü artık "şarjda" görünmez; akü düşerse telefonuna bildirim gelir.', mod === 'ic' ? 'Tekne ekranı' : 'Pruvatek uygulaması');
+ DS.kara = DS.kara ? 0 : 1; durumYaz(); disBak('kara'); icBak('l_kara');
+ if (!DS.kara) bildir('Kara elektriği yok, akü şarj olmuyor. Tekne ekranında ve uygulamada akü artık "şarjda" görünmez; akü düşerse telefonuna bildirim gelir.', 'Pruvatek uygulaması');
 };
 $('kd').onclick = () => { DS.kayH = DS.kayH ? 0 : 1; $('kd').textContent = DS.kayH ? 'Tekneyi yerine bağla' : 'Tekne yerinden oynasın (dene)'; };
 function haritaYenile() { const c = $('hk'), g = c.getContext('2d'); haritaCiz(g, 0, 0, c.width, c.height, DS.kay); }
-function gir() {
- if (anim || mod === 'ic') return; mod = 'gir'; thHedef = null; panelYaz();
- git([[4, 7, 7], [-12.5, 3.6, .3], [-8, 2.5, 0], [-5.4, 2.0, 0], [-3.95, 1.85, .1], IC.gir[0]], IC.gir[1], 5, 'ic');
- $('xr').textContent = 'Dışarı çık'; $('xr').setAttribute('aria-pressed', 'true'); $('hh').textContent = 'Sürükle: etrafına bak'; $('hh').style.opacity = 1;
-}
-function cik() {
- if (anim || mod !== 'ic') return; sec(null); mod = 'cik'; panelYaz();
- const p = new T.Vector3(), t = new T.Vector3(); disPoz(p, t);
- git([[-3.9, 1.95, 0], [-6, 2.2, 0], [-12, 3.8, 0], [2, 7, 8], p.toArray()], t, 4, 'dis');
- $('xr').textContent = 'Teknenin içine gir'; $('xr').setAttribute('aria-pressed', 'false'); $('hh').textContent = 'Sürükle: tekneyi döndür';
-}
 function sec(k) {
  secili = k; HSP.forEach(([x, b]) => b.setAttribute('aria-pressed', x === k)); document.querySelectorAll('#tur button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); $('info').classList.toggle('on', !!k);
-$('tur').hidden = mod !== 'ic';
  $('ik').hidden = k !== 'konum'; DS.sayfa = k === 'konum' ? 'konum' : 'ana'; ekranKirli = true;
  if (!k) return; $('it').textContent = SPOTS[k][0]; $('ip').textContent = SPOTS[k][1];
- if (IC[k] && (mod === 'ic' || mod === 'gir')) { if (anim) bekle = k; else git([IC[k][0]], IC[k][1], 1.6, 'ic'); }
+ if (IC[k]) { if (anim) bekle = k; else git([IC[k][0]], IC[k][1], 1.6); }
 }
 $('ix').onclick = () => sec(null);
-$('xr').textContent = 'Teknenin içine gir';
-$('xr').onclick = () => mod === 'dis' ? gir() : cik();
-disPoz(camP, camT); durumYaz();
+DS.salon = 1; durumYaz();
 const v3 = new T.Vector3();
-
+function ciz(cam, [x, y, w, h], H0) { hr.setViewport(x, H0 - y - h, w, h); hr.setScissor(x, H0 - y - h, w, h); hr.render(H.sc, cam); }
 /* ---------- karşılaştırma ---------- */
 const cc = $('cc'), cr = rend(cc), C = dunya(cr), ccam = new T.PerspectiveCamera(27, 1, .1, 800);
 io.observe(cc); $('cl').remove(); C.xray(true, .42, true);
@@ -907,27 +894,19 @@ function kare() {
  dalga(el);
  for (const w of [H, C]) w.komsu.forEach(g => { g.position.y = .03 * Math.sin(el * 1.2 + g.userData.ph); g.rotation.x = .015 * Math.sin(el * .8 + g.userData.ph * 2); });
  if (hOn) {
-  const [w, h] = boyut(hr, hcam, hc);
+  const [w, h] = boyut(hr, ecam, hc), B = bolme(w, h);
   if (anim) {
    anim.k = Math.min(1, anim.k + dt / anim.sure); const e = ease(anim.k);
    anim.egri.getPoint(e, camP); camT.lerpVectors(anim.t0, anim.t1, e);
-   if (mod === 'gir' && anim.k > .82 && !girIsik) { girIsik = true; if (!DS.salon) isik('salon', 1); }
-   if (anim.k >= 1) {
-    const onceki = mod; mod = anim.son; icT.copy(anim.t1); anim = null; $('tur').hidden = mod !== 'ic'; panelYaz();
-    if (onceki === 'cik') { girIsik = false; const acik = Object.keys(ISIK_AD).filter(k => DS[k]); if (acik.length) bildir(`Açık kalan: ${acik.map(k => ISIK_AD[k]).join(', ')}. Teknede kimse yokken bunu uygulamadan görür, oradan söndürürsün.`, 'Pruvatek uygulaması', ['Uygulamadan söndür', () => acik.forEach(k => isik(k, 0))]); } if (bekle && mod === 'ic') { const k = bekle; bekle = null; git([IC[k][0]], IC[k][1], 1.6, 'ic'); } }
-  } else if (mod === 'dis') {
-   if (thHedef !== null) { th += (thHedef - th) * Math.min(1, dt * 1.8); if (Math.abs(thHedef - th) < .01) thHedef = null; }
-   else if (!dragH && !azHareket.matches) th += dt * .035;
-   disPoz(camP, camT);
+   if (anim.k >= 1) { icT.copy(anim.t1); anim = null; if (bekle) { const k = bekle; bekle = null; git([IC[k][0]], IC[k][1], 1.6); } }
   } else {
    tmp.subVectors(icT, camP); const d = tmp.length(), a0 = Math.atan2(tmp.z, tmp.x) + yaw, p0 = Math.min(1.45, Math.max(-1.45, Math.asin(tmp.y / d) + pit));
    camT.set(camP.x + Math.cos(a0) * Math.cos(p0) * d, camP.y + Math.sin(p0) * d, camP.z + Math.sin(a0) * Math.cos(p0) * d);
   }
-  hcam.position.copy(camP); hcam.lookAt(camT);
-  const iceride = camP.x > -4.6 && camP.x < 2.4 && Math.abs(camP.z) < 1.9 && camP.y < 2.7;
-  const kamarada = camP.x > -4.15 && camP.x < 2.3 && Math.abs(camP.z) < 1.4 && camP.y < 2.4 && camP.y > .3;
-  hcam.fov += ((iceride ? 64 : 36) - hcam.fov) * Math.min(1, dt * 2.5); hcam.updateProjectionMatrix();
-  H.disGizle(kamarada);
+  if (thHedef !== null) { th += (thHedef - th) * Math.min(1, dt * 1.8); if (Math.abs(thHedef - th) < .01) thHedef = null; }
+  else if (!dragH && !azHareket.matches) th += dt * .035;
+  ecam.aspect = B.dis[2] / B.dis[3]; disPoz(ecam.aspect); ecam.updateProjectionMatrix(); ecam.position.copy(eP); ecam.lookAt(eT);
+  icam.aspect = B.ic[2] / B.ic[3]; icam.updateProjectionMatrix(); icam.position.copy(camP); icam.lookAt(camT);
   for (const k in LS) LS[k] += (DS[k] - LS[k]) * Math.min(1, dt * 7);
   const kay0 = DS.kay; DS.kay += Math.sign(DS.kayH - DS.kay) * Math.min(Math.abs(DS.kayH - DS.kay), dt * .45);
   if (DS.kay !== kay0) { if (kay0 <= .5 && DS.kay > .5) bildir('Konum alarmı: tekne bağlandığı yerden uzaklaşıyor.', 'Pruvatek · Deniz Yıldızı'); durumYaz(); }
@@ -935,13 +914,14 @@ function kare() {
   H.isiklar(LS);
   H.durum({ shore: !!DS.kara, bat: .95, water: .06, lights: .02 + 1.3 * LS.salon }, el);
   H.kutuM.emissiveIntensity = .6 + .5 * Math.sin(el * 4);
-  hr.render(H.sc, hcam);
-  const liste = anim ? [] : GORUNEN[mod] || [];
+  H.disGizle(false); ciz(ecam, B.dis, h);
+  H.disGizle(true); ciz(icam, B.ic, h);
   HSP.forEach(([k, b]) => {
-   if (!liste.includes(k)) { b.style.display = 'none'; return; }
-   H.spot[k].getWorldPosition(v3); v3.project(hcam);
-   const g = v3.z < 1 && Math.abs(v3.x) < .96 && Math.abs(v3.y) < .92;
-   b.style.display = g ? '' : 'none'; b.style.transform = `translate(${(v3.x + 1) / 2 * w - 11}px,${(1 - v3.y) / 2 * h - 22}px)`;
+   const ic = GORUNEN.ic.includes(k), R = ic ? B.ic : B.dis, cam = ic ? icam : ecam;
+   if ((!ic && !GORUNEN.dis.includes(k)) || (ic && anim)) { b.style.display = 'none'; return; }
+   H.spot[k].getWorldPosition(v3); v3.project(cam);
+   const g = v3.z < 1 && Math.abs(v3.x) < .94 && Math.abs(v3.y) < .86;
+   b.style.display = g ? '' : 'none'; b.style.transform = `translate(${R[0] + (v3.x + 1) / 2 * R[2] - 11}px,${R[1] + (1 - v3.y) / 2 * R[3] - 22}px)`;
   });
  }
  if (cOn) {
